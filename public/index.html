@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CiteCheck — AI Search & Answer-Engine Visibility Auditor (ChatGPT, Claude, Perplexity)</title>
+  <meta name="description" content="Test if OAI-SearchBot, Claude-SearchBot, PerplexityBot, and Google AI Overviews can reach your site through your WAF and extract checkable facts from raw SSR HTML.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0b0c0e;
+      --bg-surface: #121418;
+      --bg-elevated: #181b21;
+      --ink-primary: #f4f4f5;
+      --ink-secondary: #a1a1aa;
+      --ink-muted: #71717a;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #10b981;
+      --accent-ink: #042f22;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --fail: #ef4444;
+      --fail-soft: rgba(239, 68, 68, 0.12);
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+    }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(11, 12, 14, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+    }
+
+    .brand-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      opacity: 0.45;
+      animation: pulseRing 2.6s var(--spring) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.6; }
+      70% { transform: scale(1.55); opacity: 0; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.18s var(--spring), background-color 0.18s var(--spring);
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s var(--spring), background-color 0.18s var(--spring), border-color 0.18s var(--spring);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: #22c993;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-elevated);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Booking confirmation banner */
+    .booked-banner {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.1rem 1.35rem;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--ink-primary);
+    }
+
+    .booked-banner.is-visible {
+      display: block;
+    }
+
+    /* Asymmetric Split Hero */
+    .hero {
+      padding-block: clamp(2.75rem, 6vw, 4.75rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(2rem, 4vw, 3.75rem);
+      align-items: start;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.26);
+      margin-bottom: 1.1rem;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 3.8vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+
+    .inline-pill {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      padding: 0.12em 0.45em;
+      margin-inline: 0.12em;
+      border-radius: 0.35em;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72em;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      color: var(--ink-secondary);
+      font-size: 1.06rem;
+      max-width: 62ch;
+      margin: 0 0 1.75rem;
+    }
+
+    /* Form with :user-invalid per Modern Web Guidance */
+    .scan-form {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.65rem;
+    }
+
+    .url-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .url-input:focus {
+      border-color: var(--accent);
+    }
+
+    :is(.url-input:user-invalid, .url-input.user-invalid-fallback) {
+      border-color: var(--fail);
+      background-color: rgba(239, 68, 68, 0.08);
+    }
+
+    .error-msg {
+      display: none;
+      color: #fca5a5;
+      font-size: 0.84rem;
+      margin-top: 0.5rem;
+    }
+
+    .input-row:has(:is(.url-input:user-invalid, .url-input.user-invalid-fallback)) + .error-msg {
+      display: block;
+    }
+
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.9rem;
+    }
+
+    .preset-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--ink-primary);
+    }
+
+    /* Right Hero Column: Architecture Facts Panel */
+    .arch-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .arch-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 1rem;
+    }
+
+    .arch-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .arch-item {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .arch-item:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .arch-item strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .arch-item p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    .cli-box {
+      margin-top: 1.25rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .cli-box code {
+      color: var(--ink-primary);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* Skeletal Loader */
+    .skeleton-wrap {
+      display: none;
+      padding-block: 2.5rem;
+    }
+
+    .skeleton-wrap.is-active {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .skel-bar {
+      height: 88px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-elevated) 50%, var(--bg-surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Live Results Section */
+    .results-section {
+      display: none;
+      padding-block: clamp(2.25rem, 5vw, 3.75rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .results-section.is-visible {
+      display: block;
+    }
+
+    .score-banner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.75rem;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-box svg {
+      width: 108px;
+      height: 108px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-num {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 600;
+    }
+
+    .subscores {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .subscore-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+    }
+
+    .myth-note {
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    /* Two-column tables & priorities */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+
+    .panel h2, .panel h3 {
+      margin: 0 0 0.85rem;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Responsive Table per Modern Web Guidance (@container) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+    }
+
+    caption {
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--bg-elevated);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    @container (width < 560px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-block-end: 0.75rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--bg-elevated);
+      }
+      td:nth-child(2)::before {
+        content: var(--label-2) ": ";
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+      }
+      td:nth-child(3)::before {
+        content: var(--label-3) ": ";
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+      }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .st-pass { background: var(--accent-soft); color: #34d399; }
+    .st-warn { background: var(--warn-soft); color: #fbbf24; }
+    .st-fail { background: var(--fail-soft); color: #f87171; }
+
+    .fix-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .fix-item {
+      padding: 0.95rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .fix-item strong {
+      display: block;
+      font-size: 0.94rem;
+      margin: 0.3rem 0 0.25rem;
+    }
+
+    .fix-item p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .snippet-pre {
+      margin: 0.75rem 0 0;
+      padding: 0.9rem;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Deep Audit Offer Section (Asymmetric 2-Col Split, Zero 3-Equal-Card Cliché) */
+    .offer-section {
+      padding-block: clamp(3rem, 6vw, 5rem);
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .deliverable-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .deliverable-list li {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .deliverable-list strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .deliverable-list span {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+    }
+
+    .checkout-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 1.85rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 1.25rem;
+    }
+
+    .price-tag {
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .price-sub {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .scope-check {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .scope-check li::before {
+      content: "+ ";
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .fine-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 2rem;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Native Light-Dismiss Dialog */
+    dialog {
+      width: min(1140px, 94vw);
+      height: min(760px, 88dvh);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.15rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .dialog-frame {
+      width: 100%;
+      height: calc(100% - 60px);
+      border: 0;
+      background: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid,
+      .results-grid,
+      .offer-grid,
+      .score-banner,
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+      .ring-box {
+        margin-inline: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CiteCheck</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary">
+        <a class="nav-link" href="#deep-audit">Deep 10-Page Audit ($49)</a>
+        <a class="nav-link" href="/sample-report.html" target="_blank" rel="noopener">Sample Slide Deck</a>
+        <a class="nav-link" href="https://github.com/SUPERHUANG2/citecheck" target="_blank" rel="noopener">GitHub CLI &amp; MCP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="bookedBanner" class="booked-banner" role="status">
+        <strong>Order confirmed — 24h Deep AI Search &amp; SEO Citation Audit queued.</strong>
+        We have received your Stripe checkout session and started crawling your 10 key pages, running your 10 buyer prompts across ChatGPT Search, Perplexity, Google AI Overviews, and Gemini, and building your interactive HTML fix deck.
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">OPEN-SOURCE CLI + MCP SERVER + LIVE EDGE PROBE</div>
+          <h1>
+            Verify whether <span class="inline-pill">OAI-SearchBot</span> and <span class="inline-pill">PerplexityBot</span> can actually read and quote your site.
+          </h1>
+          <p class="hero-lead">
+            OpenAI, Google, Anthropic, and Perplexity do not use <code>/llms.txt</code> to select citations, and live AI user-fetchers neither execute JavaScript nor parse JSON-LD. Test your real firewall behavior and raw SSR HTML quotability in two seconds.
+          </p>
+
+          <form id="scanForm" class="scan-form" novalidate>
+            <label for="urlInput" class="field-label">Public URL or Domain</label>
+            <span id="urlHint" class="field-hint">Format: https://your-product.com or plausible.io/pricing</span>
+            <div class="input-row">
+              <input
+                type="text"
+                id="urlInput"
+                name="url"
+                class="url-input"
+                required
+                pattern="^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$"
+                placeholder="https://plausible.io"
+                autocomplete="url"
+                aria-describedby="urlHint"
+                data-error="urlError"
+              >
+              <button type="submit" id="scanBtn" class="btn btn-primary">Run Live Probe</button>
+            </div>
+            <div id="urlError" class="error-msg">
+              <span role="img" aria-label="Error">[!]</span> Enter a valid public domain or URL such as https://linear.app.
+            </div>
+
+            <div class="presets" aria-label="Live benchmark presets">
+              <span class="preset-label">Try live:</span>
+              <button type="button" class="chip" data-preset="https://plausible.io">plausible.io (SSR strong)</button>
+              <button type="button" class="chip" data-preset="https://excalidraw.com">excalidraw.com (CSR JS shell)</button>
+              <button type="button" class="chip" data-preset="https://dooc.dev">dooc.dev (missing raw pricing)</button>
+              <button type="button" class="chip" data-preset="https://www.nytimes.com">nytimes.com (bots blocked)</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="arch-panel" aria-label="How AI citations actually work">
+          <h2 class="arch-title">What Decides AI Citations Today</h2>
+          <ul class="arch-list">
+            <li class="arch-item">
+              <strong>1. Search Bots vs. Training Scrapers</strong>
+              <p>Blocking <code>GPTBot</code> only opts out of training. Blocking <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, or <code>PerplexityBot</code> removes your pages from live answers immediately.</p>
+            </li>
+            <li class="arch-item">
+              <strong>2. Silent CDN &amp; WAF Blocks</strong>
+              <p><code>robots.txt</code> expresses preference; your firewall decides reality. Default CDN "Block AI" toggles frequently return HTTP 403 to verified search bots.</p>
+            </li>
+            <li class="arch-item">
+              <strong>3. Raw SSR HTML (No JS, No JSON-LD)</strong>
+              <p><code>ChatGPT-User</code>, <code>Claude-User</code>, and <code>Perplexity-User</code> read raw HTML text. Client-rendered SPA shells and script-only prices are invisible to them.</p>
+            </li>
+          </ul>
+          <div class="cli-box">
+            <code>npx github:SUPERHUANG2/citecheck plausible.io</code>
+            <button type="button" id="copyCliBtn" class="chip">Copy CLI</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div id="skeletonWrap" class="skeleton-wrap" aria-hidden="true">
+        <div class="skel-bar"></div>
+        <div class="skel-bar" style="height: 220px;"></div>
+      </div>
+    </div>
+
+    <section id="resultsSection" class="results-section" aria-live="polite">
+      <div class="container">
+        <div class="score-banner">
+          <div class="ring-box">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"></circle>
+              <circle id="scoreArc" cx="60" cy="60" r="50" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <span id="scoreNum" class="ring-num">--</span>
+          </div>
+          <div>
+            <div id="targetLabel" style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--accent);"></div>
+            <h2 id="summaryText" style="margin: 0.25rem 0 0; font-size: 1.25rem; letter-spacing: -0.02em;"></h2>
+            <div id="subscoreRow" class="subscores"></div>
+            <div id="mythBox" class="myth-note"></div>
+          </div>
+          <div>
+            <a id="upgradeInlineBtn" href="#deep-audit" class="btn btn-primary">Get 10-Page Fix Pack ($49)</a>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div class="panel">
+            <h3>Search Bot Policy &amp; Live Firewall Probes</h3>
+            <div tabindex="0" role="region" aria-labelledby="probeCaption" class="table-wrapper">
+              <table style="--label-2: 'robots.txt'; --label-3: 'Live HTTP Probe';">
+                <caption id="probeCaption">Comparison of robots.txt rules vs live edge HTTP fetch probes</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Agent</th>
+                    <th scope="col">robots.txt</th>
+                    <th scope="col">Live HTTP Probe</th>
+                  </tr>
+                </thead>
+                <tbody id="probeTableBody"></tbody>
+              </table>
+            </div>
+
+            <h3 style="margin-top: 1.35rem;">7-Point Raw SSR HTML Quotability</h3>
+            <div tabindex="0" role="region" aria-labelledby="quoteCaption" class="table-wrapper">
+              <table style="--label-2: 'Verdict'; --label-3: 'Evidence';">
+                <caption id="quoteCaption">Extracted without executing JavaScript or reading JSON-LD</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Signal</th>
+                    <th scope="col">Verdict</th>
+                    <th scope="col">Evidence</th>
+                  </tr>
+                </thead>
+                <tbody id="quoteTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Ordered Priority Fixes</h3>
+            <ul id="fixList" class="fix-list"></ul>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1.35rem;">
+              <h3 style="margin: 0;">Recommended Search-Bot Allowlist</h3>
+              <button type="button" id="copyRobotsBtn" class="chip">Copy robots.txt</button>
+            </div>
+            <pre id="robotsSnippet" class="snippet-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="deep-audit" class="offer-section">
+      <div class="container offer-grid">
+        <div>
+          <div class="kicker">DONE-FOR-YOU ENGINEERING DELIVERABLE · 24H TURNAROUND</div>
+          <h2 style="margin: 0 0 0.85rem; font-size: clamp(1.65rem, 3vw, 2.3rem); letter-spacing: -0.03em;">
+            Single-URL probes catch technical blocks. Our $49 Deep Audit shows which competitors ChatGPT &amp; Perplexity cite instead—and ships the exact code fixes.
+          </h2>
+          <p style="color: var(--ink-secondary); margin: 0; max-width: 62ch;">
+            Automated single-page checks cannot test multi-page fact conflicts, live buyer prompts across four answer engines, or low-difficulty organic search gaps. We run the complete manual + programmatic workflow for your domain and deliver a self-contained executive HTML deck within 24 hours.
+          </p>
+
+          <ul class="deliverable-list">
+            <li>
+              <strong>10 Frozen Buyer Prompts Tested Across ChatGPT, Perplexity, Google AI &amp; Gemini</strong>
+              <span>3 category prompts, 3 competitor-alternative prompts, 2 pricing/how-to prompts, and 2 brand-accuracy prompts—recording exact mention ratios and the third-party directories feeding answers in your niche.</span>
+            </li>
+            <li>
+              <strong>10 Key Money Pages Audited (Raw SSR HTML vs. Rendered DOM)</strong>
+              <span>Cross-page pricing and specification consistency audit across homepage, pricing, docs, comparisons, and about pages, plus AI-invented 404 redirect mapping.</span>
+            </li>
+            <li>
+              <strong>US Search Demand &amp; Low-Difficulty Keyword Strike Table</strong>
+              <span>Real US search volume and low-difficulty ranking targets where your domain can win organic Google &amp; Bing indexation (which directly grounds AI Overviews, Copilot, and ChatGPT Search).</span>
+            </li>
+            <li>
+              <strong>Interactive HTML Slide Deck with One-Click Cursor / Claude Code Fix Prompts</strong>
+              <span>Every finding includes copy-ready <code>robots.txt</code> / WAF rules, rewritten Answer-First raw HTML copy blocks, comparison <code>&lt;table&gt;</code> markup, and a ready-to-paste coding-agent prompt.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="checkout-card">
+          <div class="price-row">
+            <div>
+              <div style="font-weight: 600; font-size: 1.05rem;">Full GEO + SEO Visibility Audit &amp; Fix Pack</div>
+              <div class="price-sub">One-time payment · No recurring subscription</div>
+            </div>
+            <div class="price-tag">$49</div>
+          </div>
+
+          <ul class="scope-check">
+            <li>10-page raw HTML vs. rendered quotability &amp; WAF audit</li>
+            <li>10 live buyer-prompt runs across ChatGPT, Perplexity &amp; Google AI</li>
+            <li>Competitor citation &amp; third-party "Best X" directory target list</li>
+            <li>US keyword volume &amp; striking-distance opportunity table</li>
+            <li>Self-contained HTML slide deck + copy-ready code &amp; copy diffs in 24h</li>
+          </ul>
+
+          <div class="cta-stack">
+            <a
+              id="stripeBuyBtn"
+              href="https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+              style="min-height: 50px; font-size: 0.98rem;"
+            >
+              Order 24h Deep Audit &amp; Fix Pack — $49
+            </a>
+            <button type="button" id="openSampleBtn" class="btn btn-outline">
+              Preview Interactive Sample Deliverable Deck
+            </button>
+          </div>
+
+          <p class="fine-note">
+            Checkout powered by Stripe Live. Enter your target domain and delivery email or X handle at checkout. Need a 60fps 3D + Cinema AI product launch video too? Visit <a href="https://glint-studio-any.pages.dev/?offer=video" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Glint Launch Studio ($59)</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>CiteCheck v1.0.0 · Open-source MIT CLI &amp; MCP Server (<a href="https://github.com/SUPERHUANG2/citecheck" target="_blank" rel="noopener" style="color: var(--ink-secondary); text-decoration: underline;">github.com/SUPERHUANG2/citecheck</a>)</div>
+      <div style="font-family: var(--font-mono); font-size: 0.78rem;">No fabricated metrics · Live HTTP &amp; Raw SSR verification</div>
+    </div>
+  </footer>
+
+  <dialog id="sampleDialog" closedby="any" aria-labelledby="sampleDialogTitle">
+    <div class="dialog-bar">
+      <strong id="sampleDialogTitle" style="font-size: 0.92rem;">Sample $49 Deliverable Deck (Interactive — Use Arrow Keys or Grid)</strong>
+      <div style="display: flex; gap: 0.5rem;">
+        <a href="/sample-report.html" target="_blank" rel="noopener" class="chip">Open Full Tab</a>
+        <form method="dialog" style="margin: 0;">
+          <button type="submit" class="chip">Close [Esc]</button>
+        </form>
+      </div>
+    </div>
+    <iframe id="sampleFrame" class="dialog-frame" title="Sample AI Search and SEO Audit Deck"></iframe>
+  </dialog>
+
+  <script>
+    // 1. Booking confirmation state
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('audit_booked') === '1') {
+      document.getElementById('bookedBanner').classList.add('is-visible');
+    }
+
+    // 2. Light-dismiss dialog + Safari fallback (Modern Web Guidance)
+    const sampleDialog = document.getElementById('sampleDialog');
+    const sampleFrame = document.getElementById('sampleFrame');
+    document.getElementById('openSampleBtn').addEventListener('click', () => {
+      if (!sampleFrame.getAttribute('src')) {
+        sampleFrame.setAttribute('src', '/sample-report.html');
+      }
+      sampleDialog.showModal();
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      sampleDialog.addEventListener('click', (event) => {
+        if (event.target !== sampleDialog) return;
+        const rect = sampleDialog.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) sampleDialog.close();
+      });
+    }
+
+    // 3. Accessible :user-invalid ARIA sync (Modern Web Guidance)
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.classList.add('visually-hidden');
+    document.body.append(announcer);
+    let announceTimer;
+
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const flagged = new WeakSet();
+    const syncAria = (el, announce = false) => {
+      if (!el.matches?.('input')) return;
+      const invalid = CSS.supports('selector(:user-invalid)')
+        ? el.matches(':user-invalid')
+        : el.classList.contains('user-invalid-fallback');
+      if (invalid) {
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        flagged.add(el);
+        if (announce) {
+          const errNode = document.getElementById(el.dataset.error);
+          if (errNode) {
+            clearTimeout(announceTimer);
+            announceTimer = setTimeout(() => { announcer.textContent = errNode.textContent.trim(); }, 400);
+          }
+        }
+      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        flagged.delete(el);
+      }
+    };
+
+    const urlInput = document.getElementById('urlInput');
+    syncAria(urlInput);
+    urlInput.addEventListener('blur', () => syncAria(urlInput, true));
+    urlInput.addEventListener('input', () => syncAria(urlInput, false));
+
+    // 4. Copy helpers
+    document.getElementById('copyCliBtn').addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText('npx github:SUPERHUANG2/citecheck https://plausible.io');
+      e.currentTarget.textContent = 'Copied';
+      setTimeout(() => { e.currentTarget.textContent = 'Copy CLI'; }, 1600);
+    });
+
+    let latestRobotsSnippet = '';
+    document.getElementById('copyRobotsBtn').addEventListener('click', async (e) => {
+      if (!latestRobotsSnippet) return;
+      await navigator.clipboard.writeText(latestRobotsSnippet);
+      e.currentTarget.textContent = 'Copied';
+      setTimeout(() => { e.currentTarget.textContent = 'Copy robots.txt'; }, 1600);
+    });
+
+    function pillHtml(state, label) {
+      const cls = state === 'pass' || state === 'open' ? 'st-pass' : state === 'warn' || state === 'inconclusive' ? 'st-warn' : 'st-fail';
+      return `<span class="status-pill ${cls}">${escapeHtml(label)}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function runAudit(target) {
+      const btn = document.getElementById('scanBtn');
+      const skel = document.getElementById('skeletonWrap');
+      const resSec = document.getElementById('resultsSection');
+
+      btn.disabled = true;
+      btn.textContent = 'Probing...';
+      skel.classList.add('is-active');
+      resSec.classList.remove('is-visible');
+
+      try {
+        const resp = await fetch(`/api/probe?url=${encodeURIComponent(target)}`);
+        const payload = await resp.json();
+        if (!resp.ok || !payload.ok) {
+          throw new Error(payload.error || 'Audit failed.');
+        }
+        renderReport(payload.data);
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('url', target);
+        window.history.replaceState({}, '', nextUrl.toString());
+      } catch (err) {
+        alert(err.message || 'Could not reach target URL.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Live Probe';
+        skel.classList.remove('is-active');
+      }
+    }
+
+    function renderReport(r) {
+      const resSec = document.getElementById('resultsSection');
+      resSec.classList.add('is-visible');
+
+      const total = r.scores.total;
+      const arc = document.getElementById('scoreArc');
+      const circumference = 314.16;
+      arc.style.strokeDashoffset = String(circumference - (circumference * total) / 100);
+      arc.style.stroke = total >= 82 ? '#10b981' : total >= 60 ? '#f59e0b' : '#ef4444';
+      document.getElementById('scoreNum').textContent = String(total);
+
+      document.getElementById('targetLabel').textContent = `${r.finalUrl} · ${r.scores.grade.toUpperCase()}`;
+      document.getElementById('summaryText').textContent = r.summary;
+
+      document.getElementById('subscoreRow').innerHTML = [
+        `<span class="subscore-pill">Search &amp; WAF Access: ${r.scores.access.score}/${r.scores.access.max}</span>`,
+        `<span class="subscore-pill">Grounding Directives: ${r.scores.directives.score}/${r.scores.directives.max}</span>`,
+        `<span class="subscore-pill">Raw SSR Quotability: ${r.scores.quotability.score}/${r.scores.quotability.max}</span>`,
+        `<span class="subscore-pill">Raw Words: ${r.quotability.wordCount.toLocaleString()}</span>`
+      ].join('');
+
+      const blockedTraining = r.robots.bots.filter((b) => b.group === 'training' && !b.allowedInRobots).map((b) => b.token);
+      document.getElementById('mythBox').textContent =
+        `llms.txt detected: ${r.mythCheck.llmsTxtFound ? 'Yes' : 'No'} (${r.mythCheck.note}) ` +
+        `Training opt-outs: ${blockedTraining.length ? blockedTraining.join(', ') : 'None blocked'}.`;
+
+      // Probe Table
+      const probeRows = r.probes.map((p) => {
+        const botMeta = r.robots.bots.find((b) => b.token === p.id);
+        const robCell = botMeta
+          ? pillHtml(botMeta.allowedInRobots ? 'pass' : 'fail', botMeta.allowedInRobots ? 'Allow' : 'Blocked')
+          : '<span style="color:var(--ink-muted);font-family:var(--font-mono);font-size:0.78rem;">Control UA</span>';
+        const probeState = p.verdict === 'open' ? 'pass' : p.verdict === 'inconclusive' ? 'warn' : 'fail';
+        return `<tr>
+          <th scope="row">${escapeHtml(p.id)}</th>
+          <td>${robCell}</td>
+          <td>${pillHtml(probeState, p.verdict)} <span style="color:var(--ink-secondary);margin-left:0.35rem;">${escapeHtml(p.note)}</span></td>
+        </tr>`;
+      });
+      document.getElementById('probeTableBody').innerHTML = probeRows.join('');
+
+      // Quotability Table
+      const quoteRows = r.quotability.checks.map((c) => `<tr>
+        <th scope="row">${escapeHtml(c.label)}</th>
+        <td>${pillHtml(c.status, c.status)}</td>
+        <td style="color:var(--ink-secondary);">${escapeHtml(c.detail)}</td>
+      </tr>`);
+      document.getElementById('quoteTableBody').innerHTML = quoteRows.join('');
+
+      // Priority Fixes
+      const fixes = r.priorities.length
+        ? r.priorities.map((p) => {
+            const st = p.severity === 'critical' ? 'fail' : p.severity === 'high' ? 'warn' : 'pass';
+            return `<li class="fix-item">
+              ${pillHtml(st, p.severity)}
+              <strong>${escapeHtml(p.title)}</strong>
+              <p>${escapeHtml(p.fix)}</p>
+            </li>`;
+          }).join('')
+        : '<li class="fix-item"><strong>No single-page blockers detected.</strong><p>Next leverage is running a 10-prompt live citation benchmark across ChatGPT, Perplexity, and Google AI Overviews against your top 3 competitors.</p></li>';
+      document.getElementById('fixList').innerHTML = fixes;
+
+      latestRobotsSnippet = r.recommendedRobotsSnippet || '';
+      document.getElementById('robotsSnippet').textContent = latestRobotsSnippet;
+    }
+
+    document.getElementById('scanForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!urlInput.checkValidity()) {
+        urlInput.classList.add('user-invalid-fallback');
+        syncAria(urlInput, true);
+        urlInput.focus();
+        return;
+      }
+      runAudit(urlInput.value.trim());
+    });
+
+    document.querySelectorAll('[data-preset]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-preset');
+        urlInput.value = val;
+        urlInput.classList.remove('user-invalid-fallback');
+        syncAria(urlInput, false);
+        runAudit(val);
+      });
+    });
+
+    if (params.get('url')) {
+      urlInput.value = params.get('url');
+      runAudit(params.get('url'));
+    }
+  </script>
+</body>
+</html>

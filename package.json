@@ -1,0 +1,34 @@
+{
+  "name": "citecheck",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and MCP server to test AI search visibility: robots.txt rules, live WAF bot-UA probes (OAI-SearchBot, Claude-SearchBot, PerplexityBot), and 7-point raw HTML quotability.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "citecheck": "./bin/citecheck.mjs",
+    "citecheck-mcp": "./bin/citecheck-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/core.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ai-search",
+    "geo",
+    "aeo",
+    "seo",
+    "robots-txt",
+    "oai-searchbot",
+    "perplexitybot",
+    "claudebot"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SUPERHUANG2/citecheck.git"
+  },
+  "homepage": "https://citecheck-d3t.pages.dev"
+}
