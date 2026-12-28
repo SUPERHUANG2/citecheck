@@ -44,14 +44,32 @@ npx github:SUPERHUANG2/citecheck https://your-saas.com --json
 
 ---
 
-## Use as an MCP Server (Claude Code, Cursor, Windsurf, Antigravity)
+## Use as an MCP Server (Zero-Install Remote URL or Local `stdio`)
 
-`citecheck` ships a built-in zero-dependency `stdio` MCP server (`citecheck-mcp`) exposing two tools:
+`citecheck` works both as a **zero-install Remote Streamable-HTTP MCP server** (`https://citecheck-d3t.pages.dev/api/mcp`) and as a local zero-dependency `stdio` MCP server (`citecheck-mcp`), exposing two tools:
 
 - `audit_ai_visibility` — Full `robots.txt` longest-match parse, live multi-UA WAF probes, snippet/grounding header check, and 7-point Raw SSR HTML quotability audit.
 - `compare_ai_visibility` — Side-by-side comparison of 2–4 URLs on AI crawler access, WAF blocks, raw SSR word count, and plain-text pricing/fact density.
 
-### Claude Code
+### Option A: Zero-Install Remote MCP (Streamable HTTP — Instant)
+
+```bash
+claude mcp add --transport http citecheck https://citecheck-d3t.pages.dev/api/mcp
+```
+
+Or in `.mcp.json` / Cursor / VS Code / Antigravity:
+
+```json
+{
+  "mcpServers": {
+    "citecheck": {
+      "url": "https://citecheck-d3t.pages.dev/api/mcp"
+    }
+  }
+}
+```
+
+### Option B: Local `stdio` MCP via `npx`
 
 ```bash
 claude mcp add citecheck -- npx -y github:SUPERHUANG2/citecheck citecheck-mcp

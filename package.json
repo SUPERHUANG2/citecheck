@@ -1,6 +1,6 @@
 {
   "name": "citecheck",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency CLI and MCP server to test AI search visibility: robots.txt rules, live WAF bot-UA probes (OAI-SearchBot, Claude-SearchBot, PerplexityBot), and 7-point raw HTML quotability.",
   "type": "module",
   "license": "MIT",
