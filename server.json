@@ -3,11 +3,19 @@
   "name": "io.github.SUPERHUANG2/citecheck",
   "title": "CiteCheck AI Search Visibility Auditor",
   "description": "Audit websites for AI Search crawler access, WAF blocks, and raw SSR HTML quotability.",
+  "websiteUrl": "https://citecheck-d3t.pages.dev",
+  "icons": [
+    {
+      "src": "https://citecheck-d3t.pages.dev/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/SUPERHUANG2/citecheck",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "1.1.1",
   "remotes": [
     {
       "type": "streamable-http",

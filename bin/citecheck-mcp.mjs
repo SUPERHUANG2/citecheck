@@ -22,8 +22,16 @@ function sendMessage(msg) {
 const TOOLS = [
   {
     name: 'audit_ai_visibility',
+    title: 'Audit AI Search Visibility',
     description:
       'Audit any public URL for AI Search & Answer-Engine visibility (ChatGPT Search, Claude, Perplexity, Google AI Overviews, Microsoft Copilot). Checks robots.txt across Search Bots vs Training Tokens, runs live multi-UA WAF/firewall HTTP probes, inspects nosnippet/noarchive headers, and scores 7 Raw SSR HTML quotability signals.',
+    annotations: {
+      title: 'Audit AI Search Visibility',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -37,8 +45,16 @@ const TOOLS = [
   },
   {
     name: 'compare_ai_visibility',
+    title: 'Compare AI Search Visibility Across Competitors',
     description:
       'Compare your URL against 1-3 competitor URLs side-by-side on AI Search Bot access, WAF blocks, raw SSR word count, plain-text pricing/fact density, and readiness scores.',
+    annotations: {
+      title: 'Compare AI Search Visibility Across Competitors',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -72,7 +88,7 @@ async function handleRequest(req) {
         result: {
           protocolVersion: clientVersion,
           capabilities: { tools: {} },
-          serverInfo: { name: 'citecheck-mcp', version: '1.0.0' }
+          serverInfo: { name: 'citecheck-mcp', version: '1.1.1' }
         }
       });
     }
