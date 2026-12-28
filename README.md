@@ -1,5 +1,6 @@
 # CiteCheck
 
+[![CiteCheck MCP server](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck/badges/score.svg)](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/superhuang2/citecheck)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-0f172a.svg)](./package.json)
@@ -8,7 +9,8 @@
 
 - **Live Web Scanner (Free, No Login):** [https://citecheck-d3t.pages.dev](https://citecheck-d3t.pages.dev)
 - **Sample 10-Slide Interactive Audit Deck:** [https://citecheck-d3t.pages.dev/sample-report.html](https://citecheck-d3t.pages.dev/sample-report.html)
-- **MCP Registry Listing:** [mcpservers.org/servers/superhuang2/citecheck](https://mcpservers.org/servers/superhuang2/citecheck)
+- **Glama MCP Listing & Online Inspector:** [glama.ai/mcp/servers/SUPERHUANG2/citecheck](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck)
+- **MCP Registries:** [Official MCP Registry (`io.github.SUPERHUANG2/citecheck`)](https://registry.modelcontextprotocol.io) · [mcpservers.org](https://mcpservers.org/servers/superhuang2/citecheck) · [MCPTRY (100/100)](https://mcptry.com/servers/io.github.SUPERHUANG2/citecheck)
 
 Most "AI SEO / GEO" checklists focus on myths like `/llms.txt` or `FAQPage` JSON-LD. In practice, OpenAI, Google, Anthropic, and Perplexity **do not use `/llms.txt` to select citations**, and live user-triggered AI fetchers (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) **do not execute JavaScript and do not read JSON-LD**.
 
@@ -87,6 +89,13 @@ Or add to `.mcp.json` / `claude_desktop_config.json` / Cursor MCP settings:
   }
 }
 ```
+
+### Option C: Browse & Test Online on Glama
+
+You can inspect CiteCheck on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck) before installing anything locally:
+
+- Browse the server's tool schemas (`audit_ai_visibility` and `compare_ai_visibility`) and check its live quality score on [Glama](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck).
+- Test the server online directly in your browser using [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
