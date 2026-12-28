@@ -1,8 +1,14 @@
 # CiteCheck
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/superhuang2/citecheck)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-0f172a.svg)](./package.json)
+
 **Zero-dependency CLI, MCP Server, and Edge Web Scanner to test if AI search engines can actually reach and quote your website.**
 
-Live Web Scanner: **[https://citecheck-d3t.pages.dev](https://citecheck-d3t.pages.dev)**
+- **Live Web Scanner (Free, No Login):** [https://citecheck-d3t.pages.dev](https://citecheck-d3t.pages.dev)
+- **Sample 10-Slide Interactive Audit Deck:** [https://citecheck-d3t.pages.dev/sample-report.html](https://citecheck-d3t.pages.dev/sample-report.html)
+- **MCP Registry Listing:** [mcpservers.org/servers/superhuang2/citecheck](https://mcpservers.org/servers/superhuang2/citecheck)
 
 Most "AI SEO / GEO" checklists focus on myths like `/llms.txt` or `FAQPage` JSON-LD. In practice, OpenAI, Google, Anthropic, and Perplexity **do not use `/llms.txt` to select citations**, and live user-triggered AI fetchers (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) **do not execute JavaScript and do not read JSON-LD**.
 
@@ -84,6 +90,20 @@ Or add to `.mcp.json` / `claude_desktop_config.json` / Cursor MCP settings:
 | `https://plausible.io` | **96 / 100** | All AI search probes HTTP 200; 1,362 raw SSR words, 4 KB JS, clear pricing & `/compare` links. |
 | `https://excalidraw.com` | **48 / 100** | Bots allowed, but raw HTML holds only 3 words inside a client-rendered JS app shell. |
 | `https://www.nytimes.com` | **32 / 100** | Explicitly disallows `OAI-SearchBot`, `Claude-SearchBot`, and `PerplexityBot` in `robots.txt` + HTTP 403 WAF gate. |
+
+---
+
+## Need a Full 10-Prompt Competitor Gap Audit & Copy-Paste Fix Pack?
+
+The open-source CLI and free web scanner diagnose technical bot access and single-URL raw SSR quotability in ~2 seconds.
+
+If your SaaS or product pages are losing buyer recommendations in ChatGPT, Perplexity, Claude, or Google AI Overviews and you want a complete engineering deliverable within **24 hours ($49 one-time)**:
+
+- **10-Prompt Live Buyer Query Benchmark:** Which competitors get cited for your category's top 10 buying prompts—and why.
+- **Multi-Page Raw SSR & Cloudflare WAF Audit:** Full check across your homepage, pricing, docs, and top money pages.
+- **Ready-to-Paste Engineering Fix Pack:** Tailored `robots.txt` + Cloudflare WAF rule expressions, SSR answer-first copy blocks, semantic HTML pricing comparison tables, and Cursor / Claude Code implementation prompts delivered in a self-contained 10-slide interactive HTML deck.
+- **Preview Sample Deliverable:** [https://citecheck-d3t.pages.dev/sample-report.html](https://citecheck-d3t.pages.dev/sample-report.html)
+- **Book 24h Deep Audit ($49 via Stripe):** [https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03](https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03)
 
 ---
 
