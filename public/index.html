@@ -606,7 +606,7 @@
     /* Two-column tables & priorities */
     .results-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: 1.5rem;
       align-items: start;
     }
@@ -626,6 +626,8 @@
 
     /* Responsive Table per Modern Web Guidance (@container) */
     .table-wrapper {
+      width: 100%;
+      min-width: 0;
       overflow: auto;
       max-inline-size: 100%;
       container-type: inline-size;
@@ -678,9 +680,10 @@
       white-space: nowrap;
     }
 
-    @container (width < 560px) {
-      table, thead, tbody, tr, th, td {
+    @container (width < 430px) {
+      table, thead, tbody, tr, th, td, caption {
         display: block;
+        width: 100%;
       }
       thead {
         display: none;
