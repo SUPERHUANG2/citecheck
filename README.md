@@ -4,6 +4,8 @@
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/superhuang2/citecheck)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-0f172a.svg)](./package.json)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-superhuang2-citecheck-cd948232/badge.svg)](https://www.tensorblock.co/mcp/servers/github-superhuang2-citecheck-cd948232)
+
 
 **Zero-dependency CLI, MCP Server, and Edge Web Scanner to test if AI search engines can actually reach and quote your website.**
 
