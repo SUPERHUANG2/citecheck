@@ -859,6 +859,89 @@
       color: var(--ink-muted);
     }
 
+    /* Cinema Case Study & $59 Launch Film Studio Section */
+    .studio-section {
+      padding-bottom: clamp(2.75rem, 5.5vw, 4.5rem);
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .video-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .cinema-player {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #121418;
+      object-fit: cover;
+    }
+
+    .video-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .mcp-quick-row {
+      margin-top: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .mcp-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .chip-accent {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip-accent:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
     footer {
       border-top: 1px solid var(--border-hairline);
       padding-block: 2rem;
@@ -911,6 +994,7 @@
       .hero-grid,
       .results-grid,
       .offer-grid,
+      .studio-grid,
       .score-banner,
       .input-row {
         grid-template-columns: 1fr;
@@ -930,6 +1014,7 @@
       </a>
       <nav class="nav-actions" aria-label="Primary">
         <a class="nav-link" href="#deep-audit">Deep 10-Page Audit ($49)</a>
+        <a class="nav-link" href="#launch-video">35s Film &amp; Studio ($59)</a>
         <a class="nav-link" href="/sample-report.html" target="_blank" rel="noopener">Sample Slide Deck</a>
         <a class="nav-link" href="https://github.com/SUPERHUANG2/citecheck" target="_blank" rel="noopener">GitHub CLI &amp; MCP</a>
       </nav>
@@ -1006,6 +1091,18 @@
           <div class="cli-box">
             <code>npx github:SUPERHUANG2/citecheck plausible.io</code>
             <button type="button" id="copyCliBtn" class="chip">Copy CLI</button>
+          </div>
+          <div class="mcp-quick-row">
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-secondary);">Remote MCP (No Install)</span>
+            <div class="mcp-quick-actions">
+              <a
+                href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=CiteCheck&amp;connectorUrl=https%3A%2F%2Fcitecheck-d3t.pages.dev%2Fapi%2Fmcp"
+                target="_blank"
+                rel="noopener"
+                class="chip-accent"
+              >Add to Claude</a>
+              <button type="button" id="copyMcpBtn" class="chip">Copy MCP URL</button>
+            </div>
           </div>
         </aside>
       </div>
@@ -1154,7 +1251,84 @@
           </div>
 
           <p class="fine-note">
-            Checkout powered by Stripe Live (100% money-back guarantee if delivered fixes don't clear 95+/100). Enter your target domain and delivery email or X handle at checkout. Need a 60fps 3D + Cinema AI product launch video too? Visit <a href="https://glint-studio-any.pages.dev/?offer=video" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Glint Launch Studio ($59)</a>.
+            Checkout powered by Stripe Live (100% money-back guarantee if delivered fixes don't clear 95+/100). Enter your target domain and delivery email or X handle at checkout. Launching a new feature or SaaS too? See our <a href="#launch-video" style="color: var(--accent); text-decoration: underline;">24h Custom Cinema AI Launch Film ($59)</a> below.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="launch-video" class="studio-section">
+      <div class="container studio-grid">
+        <div>
+          <div class="kicker">35-SECOND CASE STUDY · CUSTOM LAUNCH FILM STUDIO</div>
+          <h2 style="margin: 0 0 0.75rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem); letter-spacing: -0.03em;">
+            Watch what happens when a buyer asks ChatGPT for your category—and your site hands back an empty room.
+          </h2>
+          <p style="color: var(--ink-secondary); margin: 0 0 1.25rem; max-width: 62ch;">
+            We scripted, shot, scored, and cut this 35-second short film (<em>The Blank Div</em>) to show founders why shipping <code>llms.txt</code> does not fix a client-rendered JavaScript shell—and we produce custom 24-hour product launch films using the exact same cinema pipeline.
+          </p>
+          <div class="video-frame">
+            <video
+              id="caseStudyVideo"
+              class="cinema-player"
+              controls
+              loading="lazy"
+              preload="none"
+              playsinline
+              width="1280"
+              height="720"
+              poster="/media/the-blank-div-poster.webp"
+            >
+              <source src="/media/the-blank-div.mp4" type="video/mp4">
+              <track src="/media/the-blank-div-en.vtt" kind="captions" srclang="en" label="English">
+            </video>
+            <div class="video-caption-bar">
+              <span>Shot &amp; scored in 1080p (16:9 Widescreen + 9:16 Vertical Short)</span>
+              <a href="https://youtu.be/q2gNSCadmIc" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline; font-family: var(--font-mono); font-size: 0.78rem;">Watch on YouTube</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <div class="price-row">
+            <div>
+              <div style="font-weight: 600; font-size: 1.05rem;">24h Custom Cinema AI Launch Film</div>
+              <div class="price-sub">One-time payment · 16:9 + 9:16 Masters · No subscription</div>
+            </div>
+            <div class="price-tag">$59</div>
+          </div>
+
+          <ul class="scope-check">
+            <li>30–45s narrative hook script built around your buyer's exact pain point</li>
+            <li>Character-locked 7-shot cinema storyboard &amp; 1080p dialogue production</li>
+            <li>Waveform-tight cuts, original Content-ID-safe score &amp; frame-accurate captions</li>
+            <li>Both <strong>16:9 Widescreen</strong> (X, YouTube, Product Hunt, Landing Page) and <strong>9:16 Vertical Short</strong> masters</li>
+            <li>Delivered within 24 hours · 1 free revision round included</li>
+          </ul>
+
+          <div class="cta-stack">
+            <a
+              id="stripeVideoBuyBtn"
+              href="https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+              style="min-height: 50px; font-size: 0.98rem;"
+            >
+              Order 24h Cinema Launch Film — $59
+            </a>
+            <a
+              href="https://glint-studio-any.pages.dev/?offer=video"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"
+            >
+              View 60fps 3D + Cinema Portfolio
+            </a>
+          </div>
+
+          <p class="fine-note">
+            Checkout powered by Stripe Live. Share your product URL and 1-sentence value proposition at checkout (or reply to your receipt email); we handle screenplay, casting, score, and mastering in 24 hours.
           </p>
         </div>
       </div>
@@ -1307,12 +1481,43 @@
     urlInput.addEventListener('blur', () => syncAria(urlInput, true));
     urlInput.addEventListener('input', () => syncAria(urlInput, false));
 
-    // 4. Copy helpers
+    // 4. Copy helpers & Lazy Media IntersectionObserver fallback (Modern Web Guidance)
     document.getElementById('copyCliBtn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
       await navigator.clipboard.writeText('npx github:SUPERHUANG2/citecheck https://plausible.io');
-      e.currentTarget.textContent = 'Copied';
-      setTimeout(() => { e.currentTarget.textContent = 'Copy CLI'; }, 1600);
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy CLI'; }, 1600);
     });
+
+    document.getElementById('copyMcpBtn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      await navigator.clipboard.writeText('https://citecheck-d3t.pages.dev/api/mcp');
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy MCP URL'; }, 1600);
+    });
+
+    if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
+      const lazyMedia = document.querySelectorAll('video[loading="lazy"]');
+      const mediaObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const media = entry.target;
+          if (media.dataset.poster) {
+            media.poster = media.dataset.poster;
+            delete media.dataset.poster;
+          }
+          observer.unobserve(media);
+        }
+      }, { rootMargin: '200px 0px' });
+      for (const media of lazyMedia) {
+        if (media.hasAttribute('poster')) {
+          media.dataset.poster = media.getAttribute('poster');
+          media.removeAttribute('poster');
+        }
+        media.preload = 'none';
+        mediaObserver.observe(media);
+      }
+    }
 
     let latestRobotsSnippet = '';
     document.getElementById('copyRobotsBtn').addEventListener('click', async (e) => {
@@ -1385,10 +1590,18 @@
       const stripeUrl = cleanRef
         ? `https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03?client_reference_id=${encodeURIComponent(cleanRef)}`
         : 'https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03';
+      const videoStripeUrl = cleanRef
+        ? `https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02?client_reference_id=${encodeURIComponent(cleanRef)}`
+        : 'https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02';
       const inlineBtn = document.getElementById('upgradeInlineBtn');
       const stripeBtn = document.getElementById('stripeBuyBtn');
+      const videoBtn = document.getElementById('stripeVideoBuyBtn');
       const noteEl = document.getElementById('personalizedCheckoutNote');
       if (stripeBtn) stripeBtn.href = stripeUrl;
+      if (videoBtn) {
+        videoBtn.href = videoStripeUrl;
+        if (hostLabel) videoBtn.textContent = `Order 24h Launch Film for ${hostLabel} — $59`;
+      }
       if (noteEl && hostLabel) {
         noteEl.style.display = 'block';
         if (total < 95) {

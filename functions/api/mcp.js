@@ -9,7 +9,9 @@ const CORS_HEADERS = {
 const DEEP_AUDIT_RESOURCES = {
   liveWebScanner: 'https://citecheck-d3t.pages.dev',
   sample10SlideDeliverable: 'https://citecheck-d3t.pages.dev/sample-report.html',
-  book24hDeepCitationFixPackUsd49: 'https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03'
+  watch35sCaseStudyFilm: 'https://youtu.be/q2gNSCadmIc',
+  book24hDeepCitationFixPackUsd49: 'https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03',
+  book24hCustomCinemaLaunchVideoUsd59: 'https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02'
 };
 
 const TOOLS = [
@@ -111,12 +113,12 @@ async function handleRpcMessage(req) {
           ...DEEP_AUDIT_RESOURCES,
           book24hDeepCitationFixPackUsd49: hostRef
             ? `${DEEP_AUDIT_RESOURCES.book24hDeepCitationFixPackUsd49}?client_reference_id=${encodeURIComponent(hostRef)}`
-            : DEEP_AUDIT_RESOURCES.book24hDeepCitationFixPackUsd49
+            : DEEP_AUDIT_RESOURCES.book24hDeepCitationFixPackUsd49,
+          book24hCustomCinemaLaunchVideoUsd59: hostRef
+            ? `${DEEP_AUDIT_RESOURCES.book24hCustomCinemaLaunchVideoUsd59}?client_reference_id=${encodeURIComponent(hostRef)}`
+            : DEEP_AUDIT_RESOURCES.book24hCustomCinemaLaunchVideoUsd59
         };
-        const payload =
-          report.scores.total < 95
-            ? { ...report, deepAuditResources: dynamicResources }
-            : { ...report, interactiveVisualReport: dynamicResources.interactiveVisualReport };
+        const payload = { ...report, deepAuditResources: dynamicResources };
         return {
           jsonrpc: '2.0',
           id,

@@ -6,6 +6,14 @@
  */
 import { auditUrl } from '../src/core.mjs';
 
+const DEEP_AUDIT_RESOURCES = {
+  liveWebScanner: 'https://citecheck-d3t.pages.dev',
+  sample10SlideDeliverable: 'https://citecheck-d3t.pages.dev/sample-report.html',
+  watch35sCaseStudyFilm: 'https://youtu.be/q2gNSCadmIc',
+  book24hDeepCitationFixPackUsd49: 'https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03',
+  book24hCustomCinemaLaunchVideoUsd59: 'https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02'
+};
+
 let useContentLength = false;
 let buffer = Buffer.alloc(0);
 
@@ -107,11 +115,23 @@ async function handleRequest(req) {
 
       if (toolName === 'audit_ai_visibility') {
         const report = await auditUrl(args.url);
+        let hostRef = '';
+        try { hostRef = new URL(report.finalUrl).hostname.replace(/^www\./, '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64); } catch {}
+        const dynamicResources = {
+          interactiveVisualReport: `https://citecheck-d3t.pages.dev/?url=${encodeURIComponent(report.finalUrl)}`,
+          ...DEEP_AUDIT_RESOURCES,
+          book24hDeepCitationFixPackUsd49: hostRef
+            ? `${DEEP_AUDIT_RESOURCES.book24hDeepCitationFixPackUsd49}?client_reference_id=${encodeURIComponent(hostRef)}`
+            : DEEP_AUDIT_RESOURCES.book24hDeepCitationFixPackUsd49,
+          book24hCustomCinemaLaunchVideoUsd59: hostRef
+            ? `${DEEP_AUDIT_RESOURCES.book24hCustomCinemaLaunchVideoUsd59}?client_reference_id=${encodeURIComponent(hostRef)}`
+            : DEEP_AUDIT_RESOURCES.book24hCustomCinemaLaunchVideoUsd59
+        };
         return sendMessage({
           jsonrpc: '2.0',
           id,
           result: {
-            content: [{ type: 'text', text: JSON.stringify(report, null, 2) }]
+            content: [{ type: 'text', text: JSON.stringify({ ...report, deepAuditResources: dynamicResources }, null, 2) }]
           }
         });
       }
@@ -135,7 +155,7 @@ async function handleRequest(req) {
           jsonrpc: '2.0',
           id,
           result: {
-            content: [{ type: 'text', text: JSON.stringify({ comparedAt: new Date().toISOString(), comparison }, null, 2) }]
+            content: [{ type: 'text', text: JSON.stringify({ comparedAt: new Date().toISOString(), comparison, deepAuditResources: DEEP_AUDIT_RESOURCES }, null, 2) }]
           }
         });
       }

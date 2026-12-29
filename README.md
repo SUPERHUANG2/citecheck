@@ -8,6 +8,8 @@
 **Zero-dependency CLI, MCP Server, and Edge Web Scanner to test if AI search engines can actually reach and quote your website.**
 
 - **Live Web Scanner (Free, No Login):** [https://citecheck-d3t.pages.dev](https://citecheck-d3t.pages.dev)
+- **Watch 35-Second Cinema Case Study (*The Blank Div*):** [https://youtu.be/q2gNSCadmIc](https://youtu.be/q2gNSCadmIc)
+- **1-Click Add to Claude (Remote MCP):** [Add CiteCheck Connector in Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=CiteCheck&connectorUrl=https%3A%2F%2Fcitecheck-d3t.pages.dev%2Fapi%2Fmcp)
 - **Sample 10-Slide Interactive Audit Deck:** [https://citecheck-d3t.pages.dev/sample-report.html](https://citecheck-d3t.pages.dev/sample-report.html)
 - **Glama MCP Listing & Online Inspector:** [glama.ai/mcp/servers/SUPERHUANG2/citecheck](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck)
 - **MCP Registries:** [Official MCP Registry (`io.github.SUPERHUANG2/citecheck`)](https://registry.modelcontextprotocol.io) · [mcpservers.org](https://mcpservers.org/servers/superhuang2/citecheck) · [MCPTRY (100/100)](https://mcptry.com/servers/io.github.SUPERHUANG2/citecheck)
@@ -54,6 +56,10 @@ npx github:SUPERHUANG2/citecheck https://your-saas.com --json
 - `compare_ai_visibility` — Side-by-side comparison of 2–4 URLs on AI crawler access, WAF blocks, raw SSR word count, and plain-text pricing/fact density.
 
 ### Option A: Zero-Install Remote MCP (Streamable HTTP — Instant)
+
+- **Claude Web / Claude Desktop (1-Click):** [Add CiteCheck Custom Connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=CiteCheck&connectorUrl=https%3A%2F%2Fcitecheck-d3t.pages.dev%2Fapi%2Fmcp)
+
+Or via Claude Code CLI:
 
 ```bash
 claude mcp add --transport http citecheck https://citecheck-d3t.pages.dev/api/mcp
@@ -131,6 +137,7 @@ If your SaaS or product pages are losing buyer recommendations in ChatGPT, Perpl
 - **Ready-to-Paste Engineering Fix Pack:** Tailored `robots.txt` + Cloudflare WAF rule expressions, SSR answer-first copy blocks, semantic HTML pricing comparison tables, and Cursor / Claude Code implementation prompts delivered in a self-contained 10-slide interactive HTML deck.
 - **Preview Sample Deliverable:** [https://citecheck-d3t.pages.dev/sample-report.html](https://citecheck-d3t.pages.dev/sample-report.html)
 - **Book 24h Deep Audit ($49 via Stripe):** [https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03](https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03)
+- **Need a 35s Cinema AI Product Launch Film like [*The Blank Div*](https://youtu.be/q2gNSCadmIc)?** Book our 24h Custom Launch Film (16:9 + 9:16 Masters, **$59 via Stripe**): [https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02](https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02)
 
 ---
 
