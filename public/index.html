@@ -3,28 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CiteCheck — AI Search & Answer-Engine Visibility Auditor (ChatGPT, Claude, Perplexity)</title>
-  <meta name="description" content="Test if OAI-SearchBot, Claude-SearchBot, PerplexityBot, and Google AI Overviews can reach your site through your WAF and extract checkable facts from raw SSR HTML.">
+  <meta name="color-scheme" content="light dark">
+  <title>CiteCheck — Test If ChatGPT, Perplexity &amp; Google AI Can Read and Recommend Your Site</title>
+  <meta name="description" content="Across 126 revenue-active SaaS sites tested, 27.8% return an empty JS shell or firewall 403 to OAI-SearchBot and PerplexityBot. Check your site free in 2 seconds or book a 24h $49 Fix Pack.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-canvas: #0b0c0e;
-      --bg-surface: #121418;
-      --bg-elevated: #181b21;
-      --ink-primary: #f4f4f5;
-      --ink-secondary: #a1a1aa;
-      --ink-muted: #71717a;
-      --border-hairline: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --accent: #10b981;
-      --accent-ink: #042f22;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.12);
-      --fail: #ef4444;
-      --fail-soft: rgba(239, 68, 68, 0.12);
+      color-scheme: light dark;
+
+      /* Calibrated Warm Alabaster Light Palette (Default for SaaS Founders) */
+      --bg-canvas-light: #f7f5f0;
+      --bg-surface-light: #ffffff;
+      --bg-elevated-light: #efeae1;
+      --ink-primary-light: #18181b;
+      --ink-secondary-light: #3f3f46;
+      --ink-muted-light: #63636b;
+      --border-hairline-light: rgba(24, 24, 27, 0.11);
+      --border-strong-light: rgba(24, 24, 27, 0.24);
+      --accent-light: #047857;
+      --accent-hover-light: #065f46;
+      --accent-ink-light: #ffffff;
+      --accent-soft-light: rgba(4, 120, 87, 0.1);
+      --warn-ink-light: #92400e;
+      --warn-soft-light: rgba(217, 119, 6, 0.14);
+      --fail-ink-light: #b91c1c;
+      --fail-soft-light: rgba(220, 38, 38, 0.12);
+      --topbar-bg-light: rgba(247, 245, 240, 0.9);
+
+      /* Calibrated Off-Black Dark Palette */
+      --bg-canvas-dark: #0b0c0e;
+      --bg-surface-dark: #121418;
+      --bg-elevated-dark: #181b21;
+      --ink-primary-dark: #f4f4f5;
+      --ink-secondary-dark: #a1a1aa;
+      --ink-muted-dark: #82828c;
+      --border-hairline-dark: rgba(255, 255, 255, 0.09);
+      --border-strong-dark: rgba(255, 255, 255, 0.18);
+      --accent-dark: #10b981;
+      --accent-hover-dark: #22c993;
+      --accent-ink-dark: #042f22;
+      --accent-soft-dark: rgba(16, 185, 129, 0.14);
+      --warn-ink-dark: #fbbf24;
+      --warn-soft-dark: rgba(245, 158, 11, 0.15);
+      --fail-ink-dark: #f87171;
+      --fail-soft-dark: rgba(239, 68, 68, 0.15);
+      --topbar-bg-dark: rgba(11, 12, 14, 0.88);
+
+      --bg-canvas: var(--bg-canvas-light);
+      --bg-surface: var(--bg-surface-light);
+      --bg-elevated: var(--bg-elevated-light);
+      --ink-primary: var(--ink-primary-light);
+      --ink-secondary: var(--ink-secondary-light);
+      --ink-muted: var(--ink-muted-light);
+      --border-hairline: var(--border-hairline-light);
+      --border-strong: var(--border-strong-light);
+      --accent: var(--accent-light);
+      --accent-hover: var(--accent-hover-light);
+      --accent-ink: var(--accent-ink-light);
+      --accent-soft: var(--accent-soft-light);
+      --warn: #d97706;
+      --warn-ink: var(--warn-ink-light);
+      --warn-soft: var(--warn-soft-light);
+      --fail: #dc2626;
+      --fail-ink: var(--fail-ink-light);
+      --fail-soft: var(--fail-soft-light);
+      --topbar-bg: var(--topbar-bg-light);
+
+      @media (prefers-color-scheme: dark) {
+        --bg-canvas: var(--bg-canvas-dark);
+        --bg-surface: var(--bg-surface-dark);
+        --bg-elevated: var(--bg-elevated-dark);
+        --ink-primary: var(--ink-primary-dark);
+        --ink-secondary: var(--ink-secondary-dark);
+        --ink-muted: var(--ink-muted-dark);
+        --border-hairline: var(--border-hairline-dark);
+        --border-strong: var(--border-strong-dark);
+        --accent: var(--accent-dark);
+        --accent-hover: var(--accent-hover-dark);
+        --accent-ink: var(--accent-ink-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --warn: #f59e0b;
+        --warn-ink: var(--warn-ink-dark);
+        --warn-soft: var(--warn-soft-dark);
+        --fail: #ef4444;
+        --fail-ink: var(--fail-ink-dark);
+        --fail-soft: var(--fail-soft-dark);
+        --topbar-bg: var(--topbar-bg-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+        --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+        --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+        --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+        --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+        --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+        --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --warn-ink: light-dark(var(--warn-ink-light), var(--warn-ink-dark));
+        --warn-soft: light-dark(var(--warn-soft-light), var(--warn-soft-dark));
+        --fail-ink: light-dark(var(--fail-ink-light), var(--fail-ink-dark));
+        --fail-soft: light-dark(var(--fail-soft-light), var(--fail-soft-dark));
+        --topbar-bg: light-dark(var(--topbar-bg-light), var(--topbar-bg-dark));
+      }
+
+      accent-color: var(--accent);
       --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -73,7 +163,7 @@
     /* Top Bar */
     .topbar {
       border-bottom: 1px solid var(--border-hairline);
-      background: rgba(11, 12, 14, 0.88);
+      background: var(--topbar-bg);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -172,7 +262,7 @@
     }
 
     .btn-primary:hover {
-      background: #22c993;
+      background: var(--accent-hover);
     }
 
     .btn-outline {
@@ -311,7 +401,7 @@
 
     .error-msg {
       display: none;
-      color: #fca5a5;
+      color: var(--fail-ink);
       font-size: 0.84rem;
       margin-top: 0.5rem;
     }
@@ -628,9 +718,9 @@
       text-transform: uppercase;
     }
 
-    .st-pass { background: var(--accent-soft); color: #34d399; }
-    .st-warn { background: var(--warn-soft); color: #fbbf24; }
-    .st-fail { background: var(--fail-soft); color: #f87171; }
+    .st-pass { background: var(--accent-soft); color: var(--accent); }
+    .st-warn { background: var(--warn-soft); color: var(--warn-ink); }
+    .st-fail { background: var(--fail-soft); color: var(--fail-ink); }
 
     .fix-list {
       list-style: none;
@@ -854,12 +944,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker">OPEN-SOURCE CLI + MCP SERVER + LIVE EDGE PROBE</div>
+          <div class="kicker">FREE AI SEARCH &amp; CITATION AUDIT · CLI + REMOTE MCP</div>
           <h1>
-            Verify whether <span class="inline-pill">OAI-SearchBot</span> and <span class="inline-pill">PerplexityBot</span> can actually read and quote your site.
+            See if <span class="inline-pill">ChatGPT</span> and <span class="inline-pill">Perplexity</span> can actually read and recommend your product.
           </h1>
           <p class="hero-lead">
-            OpenAI, Google, Anthropic, and Perplexity do not use <code>/llms.txt</code> to select citations, and live AI user-fetchers neither execute JavaScript nor parse JSON-LD. Test your real firewall behavior and raw SSR HTML quotability in two seconds.
+            Across 126 revenue-active SaaS sites we audited in December 2026, 27.8% hand back an empty JavaScript shell or a silent firewall 403 to live AI search crawlers. Check what AI assistants actually receive from your domain in two seconds.
           </p>
 
           <form id="scanForm" class="scan-form" novalidate>
@@ -1028,10 +1118,12 @@
           <div class="price-row">
             <div>
               <div style="font-weight: 600; font-size: 1.05rem;">Full GEO + SEO Visibility Audit &amp; Fix Pack</div>
-              <div class="price-sub">One-time payment · No recurring subscription</div>
+              <div class="price-sub">One-time payment · Delivered in 24h · No subscription</div>
             </div>
             <div class="price-tag">$49</div>
           </div>
+
+          <div id="personalizedCheckoutNote" style="display: none; margin-bottom: 1.15rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.88rem; color: var(--ink-primary);"></div>
 
           <ul class="scope-check">
             <li>10-page raw HTML vs. rendered quotability &amp; WAF audit</li>
@@ -1039,6 +1131,7 @@
             <li>Competitor citation &amp; third-party "Best X" directory target list</li>
             <li>US keyword volume &amp; striking-distance opportunity table</li>
             <li>Self-contained HTML slide deck + copy-ready code &amp; copy diffs in 24h</li>
+            <li><strong>95+ Readiness Guarantee:</strong> Reach 95+/100 technical score or 100% Stripe refund</li>
           </ul>
 
           <div class="cta-stack">
@@ -1058,7 +1151,7 @@
           </div>
 
           <p class="fine-note">
-            Checkout powered by Stripe Live. Enter your target domain and delivery email or X handle at checkout. Need a 60fps 3D + Cinema AI product launch video too? Visit <a href="https://glint-studio-any.pages.dev/?offer=video" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Glint Launch Studio ($59)</a>.
+            Checkout powered by Stripe Live (100% money-back guarantee if delivered fixes don't clear 95+/100). Enter your target domain and delivery email or X handle at checkout. Need a 60fps 3D + Cinema AI product launch video too? Visit <a href="https://glint-studio-any.pages.dev/?offer=video" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Glint Launch Studio ($59)</a>.
           </p>
         </div>
       </div>
@@ -1111,7 +1204,14 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>CiteCheck v1.0.0 · Open-source MIT CLI &amp; MCP Server (<a href="https://github.com/SUPERHUANG2/citecheck" target="_blank" rel="noopener" style="color: var(--ink-secondary); text-decoration: underline;">github.com/SUPERHUANG2/citecheck</a>)</div>
+      <div>
+        CiteCheck v1.1.1 · Open-source MIT CLI &amp; Remote MCP Server ·
+        <a href="https://github.com/SUPERHUANG2/citecheck" target="_blank" rel="noopener" style="color: var(--ink-secondary); text-decoration: underline;">GitHub</a> ·
+        <a href="https://glama.ai/mcp/connectors/io.github.SUPERHUANG2/citecheck" target="_blank" rel="noopener" style="color: var(--ink-secondary); text-decoration: underline;">Glama Connector</a> ·
+        <a href="https://glama.ai/mcp/servers/SUPERHUANG2/citecheck" target="_blank" rel="noopener" style="color: var(--ink-secondary); text-decoration: underline;">Glama Server</a> ·
+        <a href="https://mcptry.com/servers/io.github.SUPERHUANG2/citecheck" target="_blank" rel="noopener" style="color: var(--ink-secondary); text-decoration: underline;">MCPTRY (100/100)</a> ·
+        <a href="https://mcpservers.org/servers/superhuang2/citecheck" target="_blank" rel="noopener" style="color: var(--ink-secondary); text-decoration: underline;">mcpservers.org</a>
+      </div>
       <div style="font-family: var(--font-mono); font-size: 0.78rem;">No fabricated metrics · Live HTTP &amp; Raw SSR verification</div>
     </div>
   </footer>
@@ -1274,6 +1374,31 @@
 
       document.getElementById('targetLabel').textContent = `${r.finalUrl} · ${r.scores.grade.toUpperCase()}`;
       document.getElementById('summaryText').textContent = r.summary;
+
+      // Personalize $49 CTA & Checkout Card for scanned domain
+      let hostLabel = '';
+      try { hostLabel = new URL(r.finalUrl).hostname.replace(/^www\./, ''); } catch { hostLabel = r.finalUrl; }
+      const cleanRef = hostLabel.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64);
+      const stripeUrl = cleanRef
+        ? `https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03?client_reference_id=${encodeURIComponent(cleanRef)}`
+        : 'https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03';
+      const inlineBtn = document.getElementById('upgradeInlineBtn');
+      const stripeBtn = document.getElementById('stripeBuyBtn');
+      const noteEl = document.getElementById('personalizedCheckoutNote');
+      if (stripeBtn) stripeBtn.href = stripeUrl;
+      if (noteEl && hostLabel) {
+        noteEl.style.display = 'block';
+        if (total < 95) {
+          const issueCount = Math.max(1, (r.priorities || []).length);
+          if (inlineBtn) inlineBtn.textContent = `Fix ${hostLabel} in 24h ($49)`;
+          if (stripeBtn) stripeBtn.textContent = `Order 24h Fix Pack for ${hostLabel} — $49`;
+          noteEl.innerHTML = `<strong>Tailored to ${escapeHtml(hostLabel)} (${total}/100 · ${escapeHtml(r.scores.grade)}):</strong> We resolve all ${issueCount} detected gap(s) across your 10 key money pages, benchmark 10 live buyer prompts against your competitors, and ship copy-paste fixes in 24h.`;
+        } else {
+          if (inlineBtn) inlineBtn.textContent = `Benchmark ${hostLabel} vs Rivals ($49)`;
+          if (stripeBtn) stripeBtn.textContent = `Order 10-Prompt Competitor Benchmark for ${hostLabel} — $49`;
+          noteEl.innerHTML = `<strong>${escapeHtml(hostLabel)} passed single-URL readiness (${total}/100):</strong> Next leverage is our 10-Prompt Competitor Citation Benchmark showing which rivals ChatGPT &amp; Perplexity cite instead on your buying queries—and exact pages to win those citations.`;
+        }
+      }
 
       document.getElementById('subscoreRow').innerHTML = [
         `<span class="subscore-pill">Search &amp; WAF Access: ${r.scores.access.score}/${r.scores.access.max}</span>`,

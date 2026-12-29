@@ -104,8 +104,19 @@ async function handleRpcMessage(req) {
 
       if (toolName === 'audit_ai_visibility') {
         const report = await auditUrl(args.url);
+        let hostRef = '';
+        try { hostRef = new URL(report.finalUrl).hostname.replace(/^www\./, '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64); } catch {}
+        const dynamicResources = {
+          interactiveVisualReport: `https://citecheck-d3t.pages.dev/?url=${encodeURIComponent(report.finalUrl)}`,
+          ...DEEP_AUDIT_RESOURCES,
+          book24hDeepCitationFixPackUsd49: hostRef
+            ? `${DEEP_AUDIT_RESOURCES.book24hDeepCitationFixPackUsd49}?client_reference_id=${encodeURIComponent(hostRef)}`
+            : DEEP_AUDIT_RESOURCES.book24hDeepCitationFixPackUsd49
+        };
         const payload =
-          report.scores.total < 95 ? { ...report, deepAuditResources: DEEP_AUDIT_RESOURCES } : report;
+          report.scores.total < 95
+            ? { ...report, deepAuditResources: dynamicResources }
+            : { ...report, interactiveVisualReport: dynamicResources.interactiveVisualReport };
         return {
           jsonrpc: '2.0',
           id,
