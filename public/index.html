@@ -4,9 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>CiteCheck — Test If ChatGPT, Perplexity &amp; Google AI Can Read and Recommend Your Site</title>
-  <meta name="description" content="Across 126 revenue-active SaaS sites tested, 27.8% return an empty JS shell or firewall 403 to OAI-SearchBot and PerplexityBot. Check your site free in 2 seconds or book a 24h $49 Fix Pack.">
+  <title>CiteCheck — Test If ChatGPT &amp; Perplexity Can Read Your Site | 24h SSR &amp; AI Crawler Fix Pack</title>
+  <meta name="description" content="Across N=200 Stripe-verified SaaS sites tested, 58.0% ship /llms.txt yet 12.0% hand OAI-SearchBot an empty JS shell or silent WAF 403/429 block. Probe your site free in 2s or order a 24h $49 Ready-to-Merge Fix Pack.">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CiteCheck",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, macOS, Linux, Windows (Node.js 18+ CLI & Remote MCP)",
+    "url": "https://citecheck-d3t.pages.dev",
+    "description": "Zero-dependency CLI, Remote MCP Server, and Edge Web Scanner testing live AI search crawler access (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and raw SSR HTML quotability.",
+    "offers": [
+      { "@type": "Offer", "name": "Live Single-URL AI Crawler & Raw SSR Probe", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "24h Done-For-You SSR & AI Crawler Fix Pack (Ready-to-Merge Code + Citation Pack)", "price": "49", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "24h Custom 1080p60 Product Launch Video (16:9 + 9:16)", "price": "59", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -886,8 +902,212 @@
       height: auto;
       aspect-ratio: 16 / 9;
       border-radius: 12px;
+      border: 0;
       background: #121418;
       object-fit: cover;
+    }
+
+    .yt-facade {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b0c0e;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .yt-facade img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.28s var(--spring), opacity 0.22s ease;
+      opacity: 0.9;
+    }
+
+    .yt-facade:hover img,
+    .yt-facade:focus-visible img {
+      transform: scale(1.02);
+      opacity: 1;
+    }
+
+    .yt-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background: linear-gradient(180deg, rgba(11, 12, 14, 0.18) 0%, rgba(11, 12, 14, 0.68) 100%);
+      padding: 1rem;
+    }
+
+    .yt-play-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s var(--spring), background-color 0.18s var(--spring);
+    }
+
+    .yt-facade:hover .yt-play-circle {
+      transform: scale(1.07);
+      background: var(--accent-hover);
+    }
+
+    .yt-play-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #f4f4f5;
+      background: rgba(18, 20, 24, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Dynamic Post-Scan Conversion Pitch Card */
+    .dynamic-pitch-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.07);
+    }
+
+    .pitch-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .pitch-title {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.22rem, 2.2vw, 1.52rem);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .pitch-lead {
+      margin: 0 0 1rem;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      max-width: 78ch;
+    }
+
+    .pitch-patch-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .pitch-patch-list li {
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .pitch-patch-list li strong {
+      color: var(--ink-primary);
+    }
+
+    .pitch-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pitch-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .pitch-option-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    /* N=200 Empirical SaaS Benchmark Strip */
+    .benchmark-section {
+      padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .benchmark-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .benchmark-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .bench-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .bench-num {
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .bench-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .bench-sub {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      margin: 0;
     }
 
     .video-caption-bar {
@@ -990,13 +1210,21 @@
       background: #fff;
     }
 
+    @media (max-width: 960px) {
+      .benchmark-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 768px) {
       .hero-grid,
       .results-grid,
       .offer-grid,
       .studio-grid,
       .score-banner,
-      .input-row {
+      .input-row,
+      .pitch-dual-grid,
+      .benchmark-stats-grid {
         grid-template-columns: 1fr;
       }
       .ring-box {
@@ -1013,9 +1241,10 @@
         <span>CiteCheck</span>
       </a>
       <nav class="nav-actions" aria-label="Primary">
-        <a class="nav-link" href="#deep-audit">Deep 10-Page Audit ($49)</a>
-        <a class="nav-link" href="#launch-video">35s Film &amp; Studio ($59)</a>
-        <a class="nav-link" href="/sample-report.html" target="_blank" rel="noopener">Sample Slide Deck</a>
+        <a class="nav-link" href="#benchmark">N=200 SaaS Study</a>
+        <a class="nav-link" href="#deep-audit">24h Code Fix Pack ($49)</a>
+        <a class="nav-link" href="#launch-video">1080p60 Launch Video ($59)</a>
+        <a class="nav-link" href="/sample-report.html" target="_blank" rel="noopener">Sample Deliverable</a>
         <a class="nav-link" href="https://github.com/SUPERHUANG2/citecheck" target="_blank" rel="noopener">GitHub CLI &amp; MCP</a>
       </nav>
     </div>
@@ -1024,20 +1253,20 @@
   <main>
     <div class="container">
       <div id="bookedBanner" class="booked-banner" role="status">
-        <strong>Order confirmed — 24h Deep AI Search &amp; SEO Citation Audit queued.</strong>
-        We have received your Stripe checkout session and started crawling your 10 key pages, running your 10 buyer prompts across ChatGPT Search, Perplexity, Google AI Overviews, and Gemini, and building your interactive HTML fix deck.
+        <strong>Order confirmed — 24h Done-For-You SSR &amp; AI Crawler Fix Pack queued.</strong>
+        We received your Stripe checkout session and started preparing your stack-specific pre-rendering &amp; WAF allowlist patch, production <code>/llms.txt</code> + <code>SoftwareApplication</code> JSON-LD, and 10-prompt ChatGPT/Perplexity/Claude competitor citation gap &amp; comparison copy pack.
       </div>
     </div>
 
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker">FREE AI SEARCH &amp; CITATION AUDIT · CLI + REMOTE MCP</div>
+          <div class="kicker">FREE AI CRAWLER &amp; RAW SSR PROBE · 24H DONE-FOR-YOU CODE FIXES</div>
           <h1>
             See if <span class="inline-pill">ChatGPT</span> and <span class="inline-pill">Perplexity</span> can actually read and recommend your product.
           </h1>
           <p class="hero-lead">
-            Across 126 revenue-active SaaS sites we audited in December 2026, 27.8% hand back an empty JavaScript shell or a silent firewall 403 to live AI search crawlers. Check what AI assistants actually receive from your domain in two seconds.
+            Across <strong>N = 200 Stripe-verified SaaS domains</strong> we probed as <code>OAI-SearchBot/1.0</code> in December 2026, <strong>58.0%</strong> already ship a real <code>/llms.txt</code>—yet <strong>12.0%</strong> still hand live AI search crawlers an empty <code>&lt;30</code>-word JS shell or silent firewall <code>403/429</code> block. Test your domain free in two seconds.
           </p>
 
           <form id="scanForm" class="scan-form" novalidate>
@@ -1132,9 +1361,11 @@
             <div id="mythBox" class="myth-note"></div>
           </div>
           <div>
-            <a id="upgradeInlineBtn" href="#deep-audit" class="btn btn-primary">Get 10-Page Fix Pack ($49)</a>
+            <a id="upgradeInlineBtn" href="#dynamicPitchCard" class="btn btn-primary">Get 24h Code Fix Pack ($49)</a>
           </div>
         </div>
+
+        <div id="dynamicPitchCard" class="dynamic-pitch-card"></div>
 
         <div class="results-grid">
           <div class="panel">
@@ -1183,33 +1414,71 @@
       </div>
     </section>
 
+    <section id="benchmark" class="benchmark-section" aria-labelledby="benchmarkHeading">
+      <div class="container">
+        <div class="benchmark-header">
+          <div>
+            <div class="kicker" style="margin-bottom: 0.55rem;">EMPIRICAL FIELD STUDY · N = 200 STRIPE-VERIFIED SAAS DOMAINS (DEC 2026)</div>
+            <h2 id="benchmarkHeading" style="margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.85rem); letter-spacing: -0.025em;">
+              100% allow <code>OAI-SearchBot</code> in <code>robots.txt</code>. 1 in 8 still fail the live HTTP fetch.
+            </h2>
+          </div>
+          <a
+            href="https://github.com/SUPERHUANG2/citecheck/blob/main/benchmark-summary.json"
+            target="_blank"
+            rel="noopener"
+            class="chip"
+          >View N=200 Methodology &amp; JSON ↗</a>
+        </div>
+
+        <div class="benchmark-stats-grid">
+          <div class="bench-card">
+            <div class="bench-num" style="color: var(--accent);">58.0%</div>
+            <div class="bench-label">Deploy Real <code>/llms.txt</code> (116 / 200)</div>
+            <p class="bench-sub">Verified HTTP 200 plain-text &gt;30 words. Another <strong>6.0% (12 sites)</strong> serve a fake SPA HTML <code>200</code> fallback at <code>/llms.txt</code>.</p>
+          </div>
+          <div class="bench-card">
+            <div class="bench-num" style="color: var(--warn);">6.5%</div>
+            <div class="bench-label">Client JS Empty Shell (13 / 200)</div>
+            <p class="bench-sub">Return <code>&lt;30</code> visible words on <code>/</code> after stripping scripts/styles (<strong>7.5% / 15 sites</strong> under 80 words). Non-JS AI fetchers see nothing.</p>
+          </div>
+          <div class="bench-card">
+            <div class="bench-num" style="color: var(--fail);">5.5%</div>
+            <div class="bench-label">Silent WAF Block (11 / 200)</div>
+            <p class="bench-sub"><strong>4.5% (9 sites)</strong> return hard <code>HTTP 403</code> and 1.0% <code>HTTP 429</code> to <code>OAI-SearchBot/1.0</code>—despite <strong>100%</strong> allowing it in <code>robots.txt</code>.</p>
+          </div>
+          <div class="bench-card">
+            <div class="bench-num" style="color: var(--ink-primary);">6 Sites</div>
+            <div class="bench-label">The <code>/llms.txt</code> Paradox (5.2%)</div>
+            <p class="bench-sub"><strong>5.2% of real <code>/llms.txt</code> adopters</strong> (7 sites at <code>&lt;80</code> words) wrote <code>/llms.txt</code> yet serve an empty JS shell or <code>403</code> on their homepage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="deep-audit" class="offer-section">
       <div class="container offer-grid">
         <div>
-          <div class="kicker">DONE-FOR-YOU ENGINEERING DELIVERABLE · 24H TURNAROUND</div>
+          <div class="kicker">24H DONE-FOR-YOU CODE &amp; CITATION PACK · 95+/100 OR 100% STRIPE REFUND</div>
           <h2 style="margin: 0 0 0.85rem; font-size: clamp(1.65rem, 3vw, 2.3rem); letter-spacing: -0.03em;">
-            Single-URL probes catch technical blocks. Our $49 Deep Audit shows which competitors ChatGPT &amp; Perplexity cite instead—and ships the exact code fixes.
+            Founders don’t pay for PDF scorecards. We ship your Ready-to-Merge SSR, WAF &amp; AI Citation Fix Pack in 24 hours.
           </h2>
           <p style="color: var(--ink-secondary); margin: 0; max-width: 62ch;">
-            Automated single-page checks cannot test multi-page fact conflicts, live buyer prompts across four answer engines, or low-difficulty organic search gaps. We run the complete manual + programmatic workflow for your domain and deliver a self-contained executive HTML deck within 24 hours.
+            Skip weeks of trial-and-error across edge firewalls, hydration configs, and answer-engine prompts. Within 24 hours we hand your repo merge-ready patches plus competitor-beating citation copy—guaranteed to clear <strong>95+/100</strong> on live re-test or a full Stripe refund.
           </p>
 
           <ul class="deliverable-list">
             <li>
-              <strong>10 Frozen Buyer Prompts Tested Across ChatGPT, Perplexity, Google AI &amp; Gemini</strong>
-              <span>3 category prompts, 3 competitor-alternative prompts, 2 pricing/how-to prompts, and 2 brand-accuracy prompts—recording exact mention ratios and the third-party directories feeding answers in your niche.</span>
+              <strong>1. Stack-Tailored Pre-Rendering &amp; WAF Allowlist Patch (Next.js / Vite / Astro / Cloudflare)</strong>
+              <span>Ready-to-merge SSR / static pre-render config, RFC 9309 <code>robots.txt</code> search-bot rules (keeping optional <code>GPTBot</code>/<code>ClaudeBot</code> training blocks intact), and exact Cloudflare / CDN WAF bypass expressions eliminating silent <code>403</code> challenges.</span>
             </li>
             <li>
-              <strong>10 Key Money Pages Audited (Raw SSR HTML vs. Rendered DOM)</strong>
-              <span>Cross-page pricing and specification consistency audit across homepage, pricing, docs, comparisons, and about pages, plus AI-invented 404 redirect mapping.</span>
+              <strong>2. Production-Grade <code>/llms.txt</code> + <code>SoftwareApplication</code> JSON-LD &amp; Raw HTML Spec Tables</strong>
+              <span>Non-HTML <code>/llms.txt</code> product &amp; docs map, schema-validated <code>SoftwareApplication</code> JSON-LD, and semantic plain-text HTML pricing &amp; spec <code>&lt;table&gt;</code> blocks across your homepage and money pages so non-JS AI fetchers extract exact numbers.</span>
             </li>
             <li>
-              <strong>US Search Demand &amp; Low-Difficulty Keyword Strike Table</strong>
-              <span>Real US search volume and low-difficulty ranking targets where your domain can win organic Google &amp; Bing indexation (which directly grounds AI Overviews, Copilot, and ChatGPT Search).</span>
-            </li>
-            <li>
-              <strong>Interactive HTML Slide Deck with One-Click Cursor / Claude Code Fix Prompts</strong>
-              <span>Every finding includes copy-ready <code>robots.txt</code> / WAF rules, rewritten Answer-First raw HTML copy blocks, comparison <code>&lt;table&gt;</code> markup, and a ready-to-paste coding-agent prompt.</span>
+              <strong>3. 10-Prompt Competitor Citation Gap Table &amp; High-Citation Comparison Copy (ChatGPT / Perplexity / Claude)</strong>
+              <span>Live benchmark across 10 real buyer prompts in your category showing which competitors get cited instead and why—paired with ready-to-paste Answer-First hero copy and <em>"Your SaaS vs Competitor"</em> HTML blocks.</span>
             </li>
           </ul>
         </div>
@@ -1217,8 +1486,8 @@
         <div class="checkout-card">
           <div class="price-row">
             <div>
-              <div style="font-weight: 600; font-size: 1.05rem;">Full GEO + SEO Visibility Audit &amp; Fix Pack</div>
-              <div class="price-sub">One-time payment · Delivered in 24h · No subscription</div>
+              <div style="font-weight: 600; font-size: 1.05rem;">24h Done-For-You SSR &amp; AI Crawler Fix Pack</div>
+              <div class="price-sub">Ready-to-Merge Code + Citation Pack · 24h delivery</div>
             </div>
             <div class="price-tag">$49</div>
           </div>
@@ -1226,12 +1495,12 @@
           <div id="personalizedCheckoutNote" style="display: none; margin-bottom: 1.15rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.88rem; color: var(--ink-primary);"></div>
 
           <ul class="scope-check">
-            <li>10-page raw HTML vs. rendered quotability &amp; WAF audit</li>
-            <li>10 live buyer-prompt runs across ChatGPT, Perplexity &amp; Google AI</li>
-            <li>Competitor citation &amp; third-party "Best X" directory target list</li>
-            <li>US keyword volume &amp; striking-distance opportunity table</li>
-            <li>Self-contained HTML slide deck + copy-ready code &amp; copy diffs in 24h</li>
-            <li><strong>95+ Readiness Guarantee:</strong> Reach 95+/100 technical score or 100% Stripe refund</li>
+            <li>Next.js / Vite / Astro / Cloudflare pre-render &amp; WAF allowlist patch</li>
+            <li>Production <code>/llms.txt</code> + <code>SoftwareApplication</code> JSON-LD + raw HTML pricing table</li>
+            <li>10 buyer prompts benchmarked live across ChatGPT, Perplexity &amp; Claude</li>
+            <li>Competitor citation gap matrix &amp; high-citation comparison copy blocks</li>
+            <li>Delivered in 24h with 1-click Cursor / Claude Code merge instructions</li>
+            <li><strong>95+/100 Score Guarantee:</strong> Hit 95+/100 on re-test or 100% full Stripe refund</li>
           </ul>
 
           <div class="cta-stack">
@@ -1243,15 +1512,15 @@
               class="btn btn-primary"
               style="min-height: 50px; font-size: 0.98rem;"
             >
-              Order 24h Deep Audit &amp; Fix Pack — $49
+              Order 24h SSR &amp; Citation Fix Pack — $49
             </a>
             <button type="button" id="openSampleBtn" class="btn btn-outline">
-              Preview Interactive Sample Deliverable Deck
+              Preview Sample Deliverable Deck
             </button>
           </div>
 
           <p class="fine-note">
-            Checkout powered by Stripe Live (100% money-back guarantee if delivered fixes don't clear 95+/100). Enter your target domain and delivery email or X handle at checkout. Launching a new feature or SaaS too? See our <a href="#launch-video" style="color: var(--accent); text-decoration: underline;">24h Custom Cinema AI Launch Film ($59)</a> below.
+            Checkout powered by Stripe Live (<strong>100% full Stripe refund</strong> if delivered patches do not reach 95+/100 on live verification). Enter your domain + stack/repo note at checkout. Launching on Product Hunt or X soon? Pair with our <a href="#launch-video" style="color: var(--accent); text-decoration: underline;">24h Custom 1080p60 Product Launch Video ($59)</a> below.
           </p>
         </div>
       </div>
@@ -1260,31 +1529,42 @@
     <section id="launch-video" class="studio-section">
       <div class="container studio-grid">
         <div>
-          <div class="kicker">35-SECOND CASE STUDY · CUSTOM LAUNCH FILM STUDIO</div>
+          <div class="kicker">35-SECOND YOUTUBE SAMPLE · 24H 1080P60 LAUNCH VIDEO STUDIO</div>
           <h2 style="margin: 0 0 0.75rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem); letter-spacing: -0.03em;">
             Watch what happens when a buyer asks ChatGPT for your category—and your site hands back an empty room.
           </h2>
           <p style="color: var(--ink-secondary); margin: 0 0 1.25rem; max-width: 62ch;">
-            We scripted, shot, scored, and cut this 35-second short film (<em>The Blank Div</em>) to show founders why shipping <code>llms.txt</code> does not fix a client-rendered JavaScript shell—and we produce custom 24-hour product launch films using the exact same cinema pipeline.
+            We scripted, shot, scored, and cut this 35-second short film (<em>The Blank Div</em>) to visualize why shipping <code>/llms.txt</code> cannot rescue a client-rendered JS shell—and we ship custom <strong>24h 1080p60 Product Launch Videos</strong> for SaaS founders using the same cinema pipeline.
           </p>
           <div class="video-frame">
-            <video
-              id="caseStudyVideo"
-              class="cinema-player"
-              controls
-              loading="lazy"
-              preload="none"
-              playsinline
-              width="1280"
-              height="720"
-              poster="/media/the-blank-div-poster.webp"
-            >
-              <source src="/media/the-blank-div.mp4" type="video/mp4">
-              <track src="/media/the-blank-div-en.vtt" kind="captions" srclang="en" label="English">
-            </video>
+            <div id="ytFacadeContainer" data-video-id="q2gNSCadmIc">
+              <button
+                type="button"
+                id="ytFacadeBtn"
+                class="yt-facade"
+                aria-label="Play 35-second sample film The Blank Div (YouTube privacy-enhanced embed)"
+              >
+                <img
+                  src="/media/the-blank-div-poster.webp"
+                  alt="Poster frame from The Blank Div — 35-second 1080p SaaS product launch short film"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="yt-play-overlay">
+                  <span class="yt-play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.04-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"></path>
+                    </svg>
+                  </span>
+                  <span class="yt-play-badge">Play 35s Sample Film · 1080p HD (youtube-nocookie)</span>
+                </span>
+              </button>
+            </div>
             <div class="video-caption-bar">
-              <span>Shot &amp; scored in 1080p (16:9 Widescreen + 9:16 Vertical Short)</span>
-              <a href="https://youtu.be/q2gNSCadmIc" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline; font-family: var(--font-mono); font-size: 0.78rem;">Watch on YouTube</a>
+              <span>Delivered in 1080p60 (16:9 Widescreen + 9:16 Vertical Short Masters)</span>
+              <a id="ytExternalLink" href="https://youtu.be/q2gNSCadmIc" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline; font-family: var(--font-mono); font-size: 0.78rem;">Open on YouTube ↗</a>
             </div>
           </div>
         </div>
@@ -1292,18 +1572,18 @@
         <div class="checkout-card">
           <div class="price-row">
             <div>
-              <div style="font-weight: 600; font-size: 1.05rem;">24h Custom Cinema AI Launch Film</div>
-              <div class="price-sub">One-time payment · 16:9 + 9:16 Masters · No subscription</div>
+              <div style="font-weight: 600; font-size: 1.05rem;">24h Custom 1080p60 Product Launch Video</div>
+              <div class="price-sub">One-time payment · 16:9 + 9:16 Masters · Delivered in 24h</div>
             </div>
             <div class="price-tag">$59</div>
           </div>
 
           <ul class="scope-check">
-            <li>30–45s narrative hook script built around your buyer's exact pain point</li>
-            <li>Character-locked 7-shot cinema storyboard &amp; 1080p dialogue production</li>
-            <li>Waveform-tight cuts, original Content-ID-safe score &amp; frame-accurate captions</li>
-            <li>Both <strong>16:9 Widescreen</strong> (X, YouTube, Product Hunt, Landing Page) and <strong>9:16 Vertical Short</strong> masters</li>
-            <li>Delivered within 24 hours · 1 free revision round included</li>
+            <li>30–45s high-retention narrative script built around your buyer's pain point</li>
+            <li>Character-locked 7-shot cinema storyboard &amp; 1080p60 master render</li>
+            <li>Waveform-tight cuts, Content-ID-safe original score &amp; burned/SRT captions</li>
+            <li>Both <strong>16:9 Widescreen</strong> (Product Hunt, X, YouTube, Hero) and <strong>9:16 Vertical</strong> masters</li>
+            <li>Delivered ready-to-post within 24 hours · 1 free revision round included</li>
           </ul>
 
           <div class="cta-stack">
@@ -1315,7 +1595,7 @@
               class="btn btn-primary"
               style="min-height: 50px; font-size: 0.98rem;"
             >
-              Order 24h Cinema Launch Film — $59
+              Order 24h 1080p60 Launch Video — $59
             </a>
             <a
               href="https://glint-studio-any.pages.dev/?offer=video"
@@ -1328,7 +1608,7 @@
           </div>
 
           <p class="fine-note">
-            Checkout powered by Stripe Live. Share your product URL and 1-sentence value proposition at checkout (or reply to your receipt email); we handle screenplay, casting, score, and mastering in 24 hours.
+            Checkout powered by Stripe Live. Share your product URL and 1-sentence pitch at checkout (or reply to your receipt email); we handle screenplay, visuals, sound design, and 1080p60 mastering in 24 hours.
           </p>
         </div>
       </div>
@@ -1336,40 +1616,40 @@
     <section id="compare" style="padding-bottom: clamp(2.5rem, 5vw, 4rem);">
       <div class="container">
         <div class="panel">
-          <h2 style="margin: 0 0 0.5rem;">How does the Free Instant Probe compare to the $49 Deep Audit?</h2>
+          <h2 style="margin: 0 0 0.5rem;">How does the Free Instant Probe compare to the $49 Done-For-You Fix Pack?</h2>
           <p style="margin: 0 0 1rem; color: var(--ink-secondary); font-size: 0.92rem;">
-            Updated <time datetime="2026-12-27">December 27, 2026</time>. Compare single-page automated probe coverage against our 10-page manual + programmatic deliverable. Also see <a href="/sample-report.html" style="color: var(--accent); text-decoration: underline;">/pricing &amp; sample deck</a> and <a href="https://github.com/SUPERHUANG2/citecheck" style="color: var(--accent); text-decoration: underline;">/docs on GitHub</a>.
+            Updated <time datetime="2026-12-30">December 30, 2026</time>. Compare instant automated single-URL diagnostics against our 24h merge-ready code &amp; competitor citation deliverable. Also see <a href="/sample-report.html" style="color: var(--accent); text-decoration: underline;">/pricing &amp; sample deck</a> and <a href="https://github.com/SUPERHUANG2/citecheck" style="color: var(--accent); text-decoration: underline;">/docs on GitHub</a>.
           </p>
           <div tabindex="0" role="region" aria-labelledby="compareCaption" class="table-wrapper">
-            <table style="--label-2: 'Free Probe & CLI ($0)'; --label-3: 'Deep Audit & Fix Pack ($49)';">
-              <caption id="compareCaption">Scope comparison between Free Instant Probe and $49 24h Deep Audit</caption>
+            <table style="--label-2: 'Free Probe & CLI ($0)'; --label-3: '24h Done-For-You Fix Pack ($49)';">
+              <caption id="compareCaption">Scope comparison between Free Instant Probe and $49 24h Done-For-You SSR &amp; AI Crawler Fix Pack</caption>
               <thead>
                 <tr>
-                  <th scope="col">Audit Dimension</th>
+                  <th scope="col">Deliverable Layer</th>
                   <th scope="col">Free Probe &amp; Open-Source CLI ($0)</th>
-                  <th scope="col">24h Deep Audit &amp; Fix Pack ($49)</th>
+                  <th scope="col">24h Done-For-You Fix Pack ($49)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Pages &amp; Bot WAF Probes</th>
-                  <td>1 URL · 5 live user-agent probes in 2 seconds</td>
-                  <td>10 money &amp; docs pages · raw SSR vs. rendered DOM ratio</td>
+                  <th scope="row">SSR &amp; WAF Engineering</th>
+                  <td>1 URL · 5 live user-agent HTTP probes in 2 seconds</td>
+                  <td>Ready-to-merge Next.js / Vite / Astro / Cloudflare pre-render &amp; WAF allowlist patch across key pages</td>
                 </tr>
                 <tr>
-                  <th scope="row">Live AI Prompt Citations</th>
-                  <td>Not run (technical readiness only)</td>
-                  <td>10 frozen buyer prompts tested across ChatGPT, Perplexity, Google AI &amp; Gemini</td>
+                  <th scope="row">Structured AI Assets</th>
+                  <td>Starter <code>robots.txt</code> snippet + raw HTML check</td>
+                  <td>Production <code>/llms.txt</code> + <code>SoftwareApplication</code> JSON-LD + semantic raw-HTML pricing <code>&lt;table&gt;</code></td>
                 </tr>
                 <tr>
-                  <th scope="row">Competitor &amp; Keyword Data</th>
-                  <td>Manual 2-4 URL CLI comparison</td>
-                  <td>US Google Ads volume, low-KD strike keywords &amp; 3rd-party list targets</td>
+                  <th scope="row">Competitor Citation Pack</th>
+                  <td>Manual 2–4 URL technical CLI diff</td>
+                  <td>10 buyer prompts tested across ChatGPT, Perplexity &amp; Claude + high-citation comparison copy blocks</td>
                 </tr>
                 <tr>
-                  <th scope="row">Code &amp; Copy Deliverable</th>
-                  <td>Starter robots.txt allowlist snippet</td>
-                  <td>Interactive HTML slide deck + Cursor/Claude Code fix prompts + rewritten raw HTML blocks</td>
+                  <th scope="row">Outcome Guarantee</th>
+                  <td>Self-serve MIT open-source diagnostics</td>
+                  <td>Delivered in 24 hours · <strong>95+/100 verified score on re-test or 100% Stripe refund</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -1396,7 +1676,7 @@
 
   <dialog id="sampleDialog" closedby="any" aria-labelledby="sampleDialogTitle">
     <div class="dialog-bar">
-      <strong id="sampleDialogTitle" style="font-size: 0.92rem;">Sample $49 Deliverable Deck (Interactive — Use Arrow Keys or Grid)</strong>
+      <strong id="sampleDialogTitle" style="font-size: 0.92rem;">Sample $49 Code &amp; Citation Fix Pack Deck (Interactive — Use Arrow Keys)</strong>
       <div style="display: flex; gap: 0.5rem;">
         <a href="/sample-report.html" target="_blank" rel="noopener" class="chip">Open Full Tab</a>
         <form method="dialog" style="margin: 0;">
@@ -1417,11 +1697,15 @@
     // 2. Light-dismiss dialog + Safari fallback (Modern Web Guidance)
     const sampleDialog = document.getElementById('sampleDialog');
     const sampleFrame = document.getElementById('sampleFrame');
-    document.getElementById('openSampleBtn').addEventListener('click', () => {
+    function openSampleModal() {
       if (!sampleFrame.getAttribute('src')) {
         sampleFrame.setAttribute('src', '/sample-report.html');
       }
       sampleDialog.showModal();
+    }
+    document.getElementById('openSampleBtn').addEventListener('click', () => {
+      queueTelemetry('sample_report_click', undefined, true);
+      openSampleModal();
     });
 
     if (!('closedBy' in HTMLDialogElement.prototype)) {
@@ -1497,27 +1781,23 @@
       setTimeout(() => { btn.textContent = 'Copy MCP URL'; }, 1600);
     });
 
-    if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
-      const lazyMedia = document.querySelectorAll('video[loading="lazy"]');
-      const mediaObserver = new IntersectionObserver((entries, observer) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const media = entry.target;
-          if (media.dataset.poster) {
-            media.poster = media.dataset.poster;
-            delete media.dataset.poster;
-          }
-          observer.unobserve(media);
-        }
-      }, { rootMargin: '200px 0px' });
-      for (const media of lazyMedia) {
-        if (media.hasAttribute('poster')) {
-          media.dataset.poster = media.getAttribute('poster');
-          media.removeAttribute('poster');
-        }
-        media.preload = 'none';
-        mediaObserver.observe(media);
-      }
+    // 4b. Privacy-preserving YouTube nocookie façade (Modern Web Guidance — zero LCP contention)
+    const ytFacadeBtn = document.getElementById('ytFacadeBtn');
+    if (ytFacadeBtn) {
+      ytFacadeBtn.addEventListener('click', () => {
+        queueTelemetry('video_demo_click', undefined, true);
+        const container = document.getElementById('ytFacadeContainer');
+        if (!container) return;
+        const videoId = container.dataset.videoId || 'q2gNSCadmIc';
+        const iframe = document.createElement('iframe');
+        iframe.className = 'cinema-player';
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+        iframe.title = 'The Blank Div — 35-Second 1080p60 SaaS Product Launch Film Sample';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        container.replaceChildren(iframe);
+      });
     }
 
     let latestRobotsSnippet = '';
@@ -1598,22 +1878,97 @@
       const stripeBtn = document.getElementById('stripeBuyBtn');
       const videoBtn = document.getElementById('stripeVideoBuyBtn');
       const noteEl = document.getElementById('personalizedCheckoutNote');
+      const pitchCard = document.getElementById('dynamicPitchCard');
       if (stripeBtn) stripeBtn.href = stripeUrl;
       if (videoBtn) {
         videoBtn.href = videoStripeUrl;
-        if (hostLabel) videoBtn.textContent = `Order 24h Launch Film for ${hostLabel} — $59`;
+        if (hostLabel) videoBtn.textContent = `Order 24h 1080p60 Launch Video for ${hostLabel} — $59`;
       }
-      if (noteEl && hostLabel) {
-        noteEl.style.display = 'block';
-        if (total < 95) {
+
+      const blockedBotsList = (r.robots?.bots || []).filter((b) => b.group === 'search' && !b.allowedInRobots).map((b) => b.token);
+      const wafBlockedList = (r.probes || []).slice(1).filter((p) => p.verdict === 'blocked' || p.verdict === 'paywall').map((p) => p.id);
+      const rawWords = r.quotability?.wordCount ?? 0;
+
+      if (total < 85) {
+        const patchBullets = [];
+        if (blockedBotsList.length > 0) {
+          patchBullets.push(`<li><strong>robots.txt Search-Bot Patch:</strong> Unblock <code>${escapeHtml(blockedBotsList.join(', '))}</code> on <code>${escapeHtml(hostLabel)}</code> while preserving optional <code>GPTBot</code>/<code>ClaudeBot</code> training opt-outs.</li>`);
+        }
+        if (wafBlockedList.length > 0) {
+          patchBullets.push(`<li><strong>Cloudflare / CDN WAF Allowlist Expression:</strong> Eliminate the HTTP 403 / challenge block currently stopping <code>${escapeHtml(wafBlockedList.join(', '))}</code> from reading <code>${escapeHtml(hostLabel)}</code>.</li>`);
+        }
+        if (r.quotability?.directives?.hasNoindex || r.quotability?.directives?.hasNosnippet || r.quotability?.directives?.hasTightMaxSnippet || r.quotability?.directives?.hasNoarchiveOrNocache) {
+          patchBullets.push(`<li><strong>Snippet &amp; Grounding Header Patch:</strong> Strip restrictive <code>noindex/nosnippet/noarchive</code> directives blocking AI Overviews and Copilot quotes.</li>`);
+        }
+        if (rawWords < 220) {
+          patchBullets.push(`<li><strong>Next.js / Vite / Astro / Cloudflare Pre-Render Patch:</strong> Upgrade <code>${escapeHtml(hostLabel)}</code> from <strong>${rawWords.toLocaleString()} raw words</strong> to full SSR HTML so non-JS AI fetchers stop receiving a thin/empty shell.</li>`);
+        }
+        patchBullets.push(`<li><strong>Production <code>/llms.txt</code> + <code>SoftwareApplication</code> JSON-LD + Raw Pricing <code>&lt;table&gt;</code>:</strong> Merge-ready structured assets exposing ${escapeHtml(hostLabel)}’s exact plans, numeric specs, and key routes${!r.mythCheck?.llmsTxtFound ? ' (no valid /llms.txt detected)' : ''}.</li>`);
+        patchBullets.push(`<li><strong>10-Prompt Competitor Citation Gap &amp; Comparison Copy Pack:</strong> Live ChatGPT, Perplexity &amp; Claude runs showing who gets cited instead of <code>${escapeHtml(hostLabel)}</code>—backed by our <strong>95+/100 Score or 100% Stripe Refund Guarantee</strong>.</li>`);
+
+        if (pitchCard) {
+          pitchCard.innerHTML = `
+            <div class="pitch-kicker">24H DONE-FOR-YOU ENGINEERING FIX · 95+/100 SCORE OR 100% STRIPE REFUND</div>
+            <h3 class="pitch-title">Fix ${escapeHtml(hostLabel)} in 24h — Done-For-You Code Patch &amp; Citation Pack ($49)</h3>
+            <p class="pitch-lead">Skip manual debugging. Based on your <strong>${total}/100</strong> live probe, we write and deliver the exact merge-ready code &amp; copy patches for <code>${escapeHtml(hostLabel)}</code> within 24 hours:</p>
+            <ul class="pitch-patch-list">${patchBullets.join('')}</ul>
+            <div class="pitch-cta-row">
+              <a href="${escapeHtml(stripeUrl)}" target="_blank" rel="noopener" class="btn btn-primary" data-telemetry="stripe_49_click" data-domain="${escapeHtml(cleanRef)}">Fix ${escapeHtml(hostLabel)} in 24h — Get Code &amp; Citation Pack ($49)</a>
+              <button type="button" class="btn btn-outline" data-open-sample="1">Preview Sample Deliverable Deck</button>
+            </div>
+          `;
+        }
+        if (inlineBtn) {
+          inlineBtn.href = '#dynamicPitchCard';
+          inlineBtn.textContent = `Fix ${hostLabel} in 24h ($49)`;
+        }
+        if (stripeBtn) stripeBtn.textContent = `Order 24h Code & Citation Fix Pack for ${hostLabel} — $49`;
+        if (noteEl && hostLabel) {
+          noteEl.style.display = 'block';
           const issueCount = Math.max(1, (r.priorities || []).length);
-          if (inlineBtn) inlineBtn.textContent = `Fix ${hostLabel} in 24h ($49)`;
-          if (stripeBtn) stripeBtn.textContent = `Order 24h Fix Pack for ${hostLabel} — $49`;
-          noteEl.innerHTML = `<strong>Tailored to ${escapeHtml(hostLabel)} (${total}/100 · ${escapeHtml(r.scores.grade)}):</strong> We resolve all ${issueCount} detected gap(s) across your 10 key money pages, benchmark 10 live buyer prompts against your competitors, and ship copy-paste fixes in 24h.`;
-        } else {
-          if (inlineBtn) inlineBtn.textContent = `Benchmark ${hostLabel} vs Rivals ($49)`;
-          if (stripeBtn) stripeBtn.textContent = `Order 10-Prompt Competitor Benchmark for ${hostLabel} — $49`;
-          noteEl.innerHTML = `<strong>${escapeHtml(hostLabel)} passed single-URL readiness (${total}/100):</strong> Next leverage is our 10-Prompt Competitor Citation Benchmark showing which rivals ChatGPT &amp; Perplexity cite instead on your buying queries—and exact pages to win those citations.`;
+          noteEl.innerHTML = `<strong>Tailored to ${escapeHtml(hostLabel)} (${total}/100):</strong> Includes stack-specific SSR/WAF patches for all ${issueCount} detected gap(s), production <code>/llms.txt</code> + <code>SoftwareApplication</code> JSON-LD, and 10-prompt ChatGPT/Perplexity/Claude citation copy in 24h (95+/100 or full refund).`;
+        }
+      } else {
+        if (pitchCard) {
+          pitchCard.innerHTML = `
+            <div class="pitch-kicker">TECHNICAL CRAWL &amp; RAW SSR PASSED (${total}/100) · HIGH-SCORE GROWTH DELIVERABLES</div>
+            <h3 class="pitch-title">${escapeHtml(hostLabel)} cleared technical AI crawler readiness (${total}/100) — no SSR patch needed.</h3>
+            <p class="pitch-lead">AI search bots can already reach <code>${escapeHtml(hostLabel)}</code> and read <strong>${rawWords.toLocaleString()} raw SSR words</strong>. Once technical blocks are gone, founders win buyers with two finished deliverables:</p>
+            <div class="pitch-dual-grid">
+              <div class="pitch-option-box">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.4rem;">
+                    <strong style="font-size:0.98rem;">1. 10-Prompt Competitor Citation Benchmark + Comparison Copy Pack</strong>
+                    <span style="font-family:var(--font-mono);font-weight:700;font-size:1.15rem;color:var(--accent);">$49</span>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">Find out why ChatGPT, Perplexity &amp; Claude still recommend competitors on your top 10 buying queries—includes rival citation matrix, production <code>/llms.txt</code> + <code>SoftwareApplication</code> JSON-LD, and ready-to-merge <em>"${escapeHtml(hostLabel)} vs Competitor"</em> HTML blocks in 24h.</p>
+                </div>
+                <a href="${escapeHtml(stripeUrl)}" target="_blank" rel="noopener" class="btn btn-primary" data-telemetry="stripe_49_click" data-domain="${escapeHtml(cleanRef)}">Order 10-Prompt Citation &amp; Copy Pack — $49</a>
+              </div>
+              <div class="pitch-option-box">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.4rem;">
+                    <strong style="font-size:0.98rem;">2. 24h Custom 1080p60 Product Launch Video (16:9 + 9:16)</strong>
+                    <span style="font-family:var(--font-mono);font-weight:700;font-size:1.15rem;color:var(--accent);">$59</span>
+                  </div>
+                  <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">Turn <code>${escapeHtml(hostLabel)}</code>’s product value into a high-retention 30–45s cinema launch film (both 16:9 Widescreen for Product Hunt / X / Hero and 9:16 Vertical Short masters) delivered in 24 hours.</p>
+                </div>
+                <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+                  <a href="${escapeHtml(videoStripeUrl)}" target="_blank" rel="noopener" class="btn btn-outline" style="flex:1;border-color:var(--accent);color:var(--accent);" data-telemetry="stripe_59_click" data-domain="${escapeHtml(cleanRef)}">Order 24h Launch Video — $59</a>
+                  <a href="#launch-video" class="btn btn-outline" data-telemetry="video_demo_click">Watch 35s Sample ↓</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (inlineBtn) {
+          inlineBtn.href = '#dynamicPitchCard';
+          inlineBtn.textContent = `Next Levers for ${hostLabel} ($49 / $59)`;
+        }
+        if (stripeBtn) stripeBtn.textContent = `Order 10-Prompt Citation & Copy Pack for ${hostLabel} — $49`;
+        if (noteEl && hostLabel) {
+          noteEl.style.display = 'block';
+          noteEl.innerHTML = `<strong>${escapeHtml(hostLabel)} passed technical readiness (${total}/100):</strong> Your $49 deliverable focuses 100% on the 10-Prompt Competitor Citation Benchmark across ChatGPT/Perplexity/Claude, 3rd-party directory gaps, and ready-to-merge comparison copy blocks.`;
         }
       }
 
@@ -1694,6 +2049,101 @@
       urlInput.value = params.get('url');
       runAudit(params.get('url'));
     }
+
+    // Modern full-session & CTA telemetry via fetchLater() + fallback polyfill
+    globalThis.fetchLater ??= function fetchLater(url, init = {}) {
+      let timeoutHandle;
+      let activated = false;
+      function sendNow() {
+        if (!(init.signal && init.signal.aborted)) {
+          if ('keepalive' in Request.prototype || init.method !== 'POST' || init.headers) {
+            fetch(url, Object.assign({}, init, { keepalive: true })).catch(() => {});
+            activated = true;
+          } else {
+            activated = navigator.sendBeacon(url, init.body);
+          }
+        }
+        destroy();
+      }
+      function destroy() {
+        document.removeEventListener('visibilitychange', sendNow);
+        clearTimeout(timeoutHandle);
+      }
+      if (document.visibilityState === 'hidden') {
+        queueMicrotask(sendNow);
+      } else {
+        document.addEventListener('visibilitychange', sendNow);
+        if (typeof init.activateAfter === 'number' && init.activateAfter >= 0) {
+          timeoutHandle = setTimeout(sendNow, init.activateAfter);
+        }
+      }
+      if (init.signal) {
+        init.signal.addEventListener('abort', destroy);
+      }
+      return { get activated() { return activated; } };
+    };
+
+    const telemetryState = {
+      id: (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
+      ref: document.referrer || '',
+      duration: 0,
+      lastEvent: 'page_view',
+      lastDomain: '',
+      events: ['page_view']
+    };
+    let telemetryController = null;
+
+    function queueTelemetry(eventName, domainOverride, immediate = false) {
+      if (eventName) {
+        telemetryState.lastEvent = eventName;
+        telemetryState.events.push(domainOverride ? `${eventName}:${domainOverride}` : eventName);
+      }
+      if (domainOverride) {
+        telemetryState.lastDomain = domainOverride;
+      } else if (urlInput && urlInput.value) {
+        try {
+          const raw = urlInput.value.trim();
+          const u = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+          telemetryState.lastDomain = new URL(u).hostname.replace(/^www\./, '');
+        } catch {}
+      }
+      telemetryState.duration = performance.now();
+      if (telemetryController) telemetryController.abort();
+      telemetryController = new AbortController();
+      try {
+        fetchLater('/api/event', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(telemetryState),
+          signal: telemetryController.signal,
+          ...(immediate ? { activateAfter: 0 } : {})
+        });
+      } catch {}
+    }
+
+    queueTelemetry('page_view');
+    document.getElementById('scanForm')?.addEventListener('submit', () => queueTelemetry('scan_submit'));
+    document.getElementById('stripeBuyBtn')?.addEventListener('click', () => queueTelemetry('stripe_49_click', undefined, true));
+    document.getElementById('stripeVideoBuyBtn')?.addEventListener('click', () => queueTelemetry('stripe_59_click', undefined, true));
+    document.getElementById('upgradeInlineBtn')?.addEventListener('click', () => queueTelemetry('upgrade_inline_click'));
+    document.getElementById('ytExternalLink')?.addEventListener('click', () => queueTelemetry('video_demo_click', undefined, true));
+    document.querySelectorAll('a[href*="sample-report"]').forEach((el) => {
+      el.addEventListener('click', () => queueTelemetry('sample_report_click', undefined, true));
+    });
+    document.addEventListener('click', (e) => {
+      const sampleTrigger = e.target.closest?.('[data-open-sample]');
+      if (sampleTrigger) {
+        queueTelemetry('sample_report_click', undefined, true);
+        openSampleModal();
+        return;
+      }
+      const teleEl = e.target.closest?.('[data-telemetry]');
+      if (teleEl) {
+        const evName = teleEl.getAttribute('data-telemetry');
+        const domAttr = teleEl.getAttribute('data-domain') || undefined;
+        queueTelemetry(evName, domAttr, true);
+      }
+    });
   </script>
 </body>
 </html>

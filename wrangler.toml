@@ -1,0 +1,7 @@
+name = "citecheck"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"
+
+[[kv_namespaces]]
+binding = "CITECHECK_TELEMETRY"
+id = "0a827db638ab43028683c2c03d918d71"

@@ -1,20 +1,29 @@
 # CiteCheck
 
-[![CiteCheck MCP server](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck/badges/score.svg)](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck)
-[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/superhuang2/citecheck)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
-[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-0f172a.svg)](./package.json)
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-superhuang2-citecheck-cd948232/badge.svg)](https://www.tensorblock.co/mcp/servers/github-superhuang2-citecheck-cd948232)
+[![CiteCheck MCP server](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck/badges/score.svg)](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/superhuang2/citecheck) [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-superhuang2-citecheck-cd948232/badge.svg)](https://www.tensorblock.co/mcp/servers/github-superhuang2-citecheck-cd948232) [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE) [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-0f172a.svg)](./package.json)
 
+**Zero-dependency CLI, Remote MCP Server, and [Free 2-Second Web Scanner](https://citecheck-d3t.pages.dev) to test if ChatGPT, Perplexity, Claude, and Google AI can actually reach and quote your website.**
 
-**Zero-dependency CLI, MCP Server, and Edge Web Scanner to test if AI search engines can actually reach and quote your website.**
+- **Live Web Scanner (Free, No Login):** [https://citecheck-d3t.pages.dev](https://citecheck-d3t.pages.dev) · **1-Click Claude MCP:** [Add Connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=CiteCheck&connectorUrl=https%3A%2F%2Fcitecheck-d3t.pages.dev%2Fapi%2Fmcp) · **35s Film (*The Blank Div*):** [Watch on YouTube](https://youtu.be/q2gNSCadmIc)
 
-- **Live Web Scanner (Free, No Login):** [https://citecheck-d3t.pages.dev](https://citecheck-d3t.pages.dev)
-- **Watch 35-Second Cinema Case Study (*The Blank Div*):** [https://youtu.be/q2gNSCadmIc](https://youtu.be/q2gNSCadmIc)
-- **1-Click Add to Claude (Remote MCP):** [Add CiteCheck Connector in Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=CiteCheck&connectorUrl=https%3A%2F%2Fcitecheck-d3t.pages.dev%2Fapi%2Fmcp)
-- **Sample 10-Slide Interactive Audit Deck:** [https://citecheck-d3t.pages.dev/sample-report.html](https://citecheck-d3t.pages.dev/sample-report.html)
-- **Glama MCP Listing & Online Inspector:** [glama.ai/mcp/servers/SUPERHUANG2/citecheck](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck)
-- **MCP Registries:** [Official MCP Registry (`io.github.SUPERHUANG2/citecheck`)](https://registry.modelcontextprotocol.io) · [mcpservers.org](https://mcpservers.org/servers/superhuang2/citecheck) · [MCPTRY (100/100)](https://mcptry.com/servers/io.github.SUPERHUANG2/citecheck)
+### Empirical Benchmark (`N = 200` Stripe-Verified SaaS Domains · [Methodology & JSON](./benchmark-summary.json))
+
+| Live `OAI-SearchBot/1.0` Probe Metric (`N = 200` revenue-active SaaS across 15 categories) | Result | Engineering Reality |
+| :--- | :--- | :--- |
+| **`robots.txt` allows `OAI-SearchBot`** | **100.0%** (`200 / 200`) | Founders *want* AI search traffic (only `4.0%` opt out of `GPTBot` training) |
+| **Real `/llms.txt` deployed** (`HTTP 200`, plain-text `>30` words, non-HTML) | **58.0%** (`116 / 200`) | Plus **6.0%** (`12 / 200`) returning fake SPA `<!doctype html>` `200`s at `/llms.txt` |
+| **Client-side JS empty shell on `/`** (`< 30` visible raw words without JS) | **6.5%** (`13 / 200`) | **7.5%** (`15 / 200`) return `< 80` words—invisible to non-JS AI fetchers |
+| **Silent CDN / WAF block on `/`** (`HTTP 403/429` despite `robots.txt` allow) | **5.5%** (`11 / 200`) | **4.5%** (`9 / 200`) hard `HTTP 403` + `1.0%` `429` (+ `1` site serving `HTTP 402`) |
+| **The `/llms.txt` Paradox** (shipped real `/llms.txt`, yet `/` is `<30w` shell or `403`) | **6 sites** (`5.2%` of adopters) | `7` sites (`6.0%`) at `< 80` words—shipping `/llms.txt` does not fix broken SSR/WAF |
+
+### Done-For-You Engineering & Launch Deliverables (24h Turnaround)
+
+| Deliverable | What Ships in 24 Hours | Price & Guarantee |
+| :--- | :--- | :--- |
+| **[24h SSR & AI Crawler Fix Pack](https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03)** | Stack-tailored **Next.js / Vite / Astro / Cloudflare** pre-render & WAF allowlist patch + production `/llms.txt` & `SoftwareApplication` JSON-LD + 10-prompt ChatGPT/Perplexity/Claude competitor citation gap & comparison copy ([Sample Deck](https://citecheck-d3t.pages.dev/sample-report.html)) | **$49** one-time · **95+/100 verified score or 100% Stripe refund** |
+| **[24h 1080p60 Product Launch Film](https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02)** | Custom 30–45s narrative product launch video (`16:9` widescreen + `9:16` vertical short masters, original score & captions — watch [*The Blank Div* 35s sample](https://youtu.be/q2gNSCadmIc)) | **$59** one-time · Delivered in 24h + 1 free revision |
+
+- **MCP Registries:** [Official MCP Registry (`io.github.SUPERHUANG2/citecheck`)](https://registry.modelcontextprotocol.io) · [Glama Inspector](https://glama.ai/mcp/servers/SUPERHUANG2/citecheck) · [mcpservers.org](https://mcpservers.org/servers/superhuang2/citecheck) · [TensorBlock](https://www.tensorblock.co/mcp/servers/github-superhuang2-citecheck-cd948232) · [MCPTRY (100/100)](https://mcptry.com/servers/io.github.SUPERHUANG2/citecheck)
 
 Most "AI SEO / GEO" checklists focus on myths like `/llms.txt` or `FAQPage` JSON-LD. In practice, OpenAI, Google, Anthropic, and Perplexity **do not use `/llms.txt` to select citations**, and live user-triggered AI fetchers (`ChatGPT-User`, `Claude-User`, `Perplexity-User`) **do not execute JavaScript and do not read JSON-LD**.
 
@@ -128,18 +137,12 @@ You can inspect CiteCheck on the [Glama MCP Server Directory](https://glama.ai/m
 
 ---
 
-## Need a Full 10-Prompt Competitor Gap Audit & Copy-Paste Fix Pack?
+## Need a 24h Ready-to-Merge SSR/WAF Patch or 1080p60 Launch Film?
 
-The open-source CLI and free web scanner diagnose technical bot access and single-URL raw SSR quotability in ~2 seconds.
+The open-source CLI and free web scanner diagnose technical bot access and single-URL raw SSR quotability in ~2 seconds. When you want finished engineering or launch assets delivered within **24 hours**:
 
-If your SaaS or product pages are losing buyer recommendations in ChatGPT, Perplexity, Claude, or Google AI Overviews and you want a complete engineering deliverable within **24 hours ($49 one-time)**:
-
-- **10-Prompt Live Buyer Query Benchmark:** Which competitors get cited for your category's top 10 buying prompts—and why.
-- **Multi-Page Raw SSR & Cloudflare WAF Audit:** Full check across your homepage, pricing, docs, and top money pages.
-- **Ready-to-Paste Engineering Fix Pack:** Tailored `robots.txt` + Cloudflare WAF rule expressions, SSR answer-first copy blocks, semantic HTML pricing comparison tables, and Cursor / Claude Code implementation prompts delivered in a self-contained 10-slide interactive HTML deck.
-- **Preview Sample Deliverable:** [https://citecheck-d3t.pages.dev/sample-report.html](https://citecheck-d3t.pages.dev/sample-report.html)
-- **Book 24h Deep Audit ($49 via Stripe):** [https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03](https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03)
-- **Need a 35s Cinema AI Product Launch Film like [*The Blank Div*](https://youtu.be/q2gNSCadmIc)?** Book our 24h Custom Launch Film (16:9 + 9:16 Masters, **$59 via Stripe**): [https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02](https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02)
+- **[$49 — 24h Done-For-You SSR & AI Crawler Fix Pack](https://buy.stripe.com/eVqfZ9aj04gV1Fa9L41VK03):** Stack-tailored Next.js / Vite / Astro / Cloudflare pre-rendering & WAF allowlist config patch, production `/llms.txt` + `SoftwareApplication` JSON-LD + semantic HTML pricing tables, and a 10-prompt live ChatGPT / Perplexity / Claude competitor citation gap & comparison copy pack ([Preview Sample Deck](https://citecheck-d3t.pages.dev/sample-report.html) · **95+/100 verified score on re-test or 100% Stripe refund**).
+- **[$59 — 24h Custom 1080p60 Product Launch Film](https://buy.stripe.com/dRm5kvbn4eVzbfK2iC1VK02):** Custom 30–45s narrative launch video (`16:9` widescreen + `9:16` vertical short masters, original score & captions) built on the same pipeline as [*The Blank Div*](https://youtu.be/q2gNSCadmIc).
 
 ---
 

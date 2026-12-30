@@ -1,0 +1,147 @@
+{
+  "study": "CiteCheck Empirical AI Search Crawler & Raw SSR Benchmark",
+  "source": "TrustMRR Stripe-verified revenue-active SaaS directory (deduplicated official domains, anonymized aggregate)",
+  "testedAt": "2026-12-30T09:49:12Z",
+  "methodology": {
+    "sampleSizeN": 200,
+    "domainsAttempted": 203,
+    "unreachableSkipped": 3,
+    "categoriesSampled": [
+      "ai",
+      "saas",
+      "developer-tools",
+      "marketing",
+      "productivity",
+      "sales",
+      "analytics",
+      "fintech",
+      "design-tools",
+      "no-code",
+      "ecommerce",
+      "content-creation",
+      "customer-support",
+      "education",
+      "recruiting",
+      "security",
+      "social-media",
+      "health-fitness",
+      "real-estate",
+      "travel"
+    ],
+    "probeUserAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+    "requestTimeoutSeconds": 10,
+    "concurrencyWorkers": 8,
+    "llmsTxtCriteria": "HTTP 200, non-HTML payload (excludes SPA <!doctype html>/<html> fallback 200s), > 30 whitespace-delimited words",
+    "jsEmptyShellCriteria": "HTTP 2xx non-WAF response with < 30 visible raw words after stripping <script>, <style>, <noscript>, <svg>, <template>, comments, and HTML tags (also tracked at < 80 words thin CSR threshold)",
+    "wafBlockCriteria": "HTTP 403, 429, or 503 / Cloudflare cf-mitigated challenge / security checkpoint HTML on homepage /"
+  },
+  "headlineMetrics": {
+    "N": 200,
+    "jsEmptyShellLt30Words": {
+      "count": 13,
+      "percent": 6.5
+    },
+    "thinCsrShellLt80Words": {
+      "count": 15,
+      "percent": 7.5
+    },
+    "waf403Exact": {
+      "count": 9,
+      "percent": 4.5
+    },
+    "wafBlockedOrChallenged403_429_503": {
+      "count": 11,
+      "percent": 5.5
+    },
+    "silentWafBlockDespiteRobotsAllow": {
+      "count": 11,
+      "percent": 5.5
+    },
+    "realLlmsTxtDeployed": {
+      "count": 116,
+      "percent": 58.0
+    },
+    "fakeSpaHtmlLlmsTxt200": {
+      "count": 12,
+      "percent": 6.0
+    },
+    "paradoxRealLlmsTxtYetJsShellLt30Or403": {
+      "count": 6,
+      "percentOfTotal": 3.0,
+      "percentOfLlmsTxtAdopters": 5.2
+    },
+    "paradoxRealLlmsTxtYetJsShellLt30OrWaf": {
+      "count": 6,
+      "percentOfTotal": 3.0,
+      "percentOfLlmsTxtAdopters": 5.2
+    },
+    "paradoxRealLlmsTxtYetThinCsrLt80OrWaf": {
+      "count": 7,
+      "percentOfTotal": 3.5,
+      "percentOfLlmsTxtAdopters": 6.0
+    },
+    "combinedInvisibleOrBlockedStrictLt30": {
+      "count": 24,
+      "percent": 12.0
+    },
+    "combinedImpairedOrBlockedLt80": {
+      "count": 26,
+      "percent": 13.0
+    }
+  },
+  "robotsTxtBreakdown": {
+    "validRobotsTxtPresent": {
+      "count": 176,
+      "percent": 88.0
+    },
+    "allowsOaiSearchBot": {
+      "count": 200,
+      "percent": 100.0
+    },
+    "disallowsOaiSearchBot": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "allowsWildcardStar": {
+      "count": 200,
+      "percent": 100.0
+    },
+    "disallowsGptBotTraining": {
+      "count": 8,
+      "percent": 4.0
+    }
+  },
+  "rawHtmlWordDistribution": {
+    "medianVisibleWordsAmongOpen2xx": 1600,
+    "lt30WordsEmptyJsShell": 13,
+    "words30To79ThinCsr": 2,
+    "words80To219PartialSsr": 4,
+    "ge220WordsRichSsr": 166
+  },
+  "httpStatusDistribution": {
+    "200": 185,
+    "403": 9,
+    "404": 2,
+    "409": 1,
+    "429": 2,
+    "402": 1
+  },
+  "categoryDistribution": {
+    "ai": 23,
+    "saas": 14,
+    "developer-tools": 20,
+    "marketing": 7,
+    "productivity": 14,
+    "sales": 15,
+    "analytics": 8,
+    "fintech": 13,
+    "design-tools": 20,
+    "no-code": 16,
+    "ecommerce": 10,
+    "content-creation": 5,
+    "customer-support": 19,
+    "education": 9,
+    "recruiting": 7
+  },
+  "elapsedSeconds": 393.3
+}
